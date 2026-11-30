@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inventario de Semillas y Bulbos del Jardín (V4 · Planificador)</title>
+  <title>Planificador General del Jardín · Semillas, Bancales, Riego y Proyectos</title>
   <style>
     :root {
-      --bg: #f4f7f5;
+      --bg: #f3f6f4;
       --surface: #ffffff;
-      --surface-alt: #eef3f0;
-      --ink: #1b2622;
-      --muted: #52635c;
-      --primary: #263d36;
-      --primary-light: #36574d;
-      --accent: #3d7a57;
-      --accent-soft: #e3f1e8;
+      --surface-alt: #edf2ef;
+      --ink: #192420;
+      --muted: #51625b;
+      --primary: #243b34;
+      --primary-light: #35554b;
+      --accent: #397553;
+      --accent-soft: #e2f0e7;
       --warn-bg: #fef3d6;
       --warn-ink: #7a5200;
       --danger-bg: #fde2df;
       --danger-ink: #842018;
       --info-bg: #e1effb;
       --info-ink: #174978;
-      --border: #d5dfd9;
-      --shadow: 0 4px 16px rgba(27, 38, 34, 0.06);
+      --border: #d4ded8;
+      --shadow: 0 4px 16px rgba(25, 36, 32, 0.06);
       --radius: 12px;
     }
 
@@ -39,12 +39,12 @@
     .topbar {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
       color: #ffffff;
-      padding: 20px 24px;
+      padding: 18px 24px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.08);
     }
 
     .topbar-inner {
-      max-width: 1420px;
+      max-width: 1460px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -55,13 +55,13 @@
 
     .topbar h1 {
       margin: 0;
-      font-size: 1.45rem;
+      font-size: 1.42rem;
       font-weight: 700;
     }
 
     .topbar p {
       margin: 4px 0 0;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #d7e6df;
     }
 
@@ -77,7 +77,7 @@
       color: #ffffff;
       padding: 8px 13px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -100,37 +100,81 @@
     .btn-sm:hover { background: var(--surface-alt); }
 
     .container {
-      max-width: 1420px;
+      max-width: 1460px;
       margin: 0 auto;
-      padding: 18px 24px 44px;
+      padding: 18px 24px 48px;
     }
 
-    .nav-tabs {
+    /* Pestañas principales (8 pestañas: 1 principal de semillas con subpestañas 1..6 + 7 pestañas adicionales) */
+    .main-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
+      gap: 7px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
     }
 
-    .tab-btn {
+    .main-tab-btn {
       background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--border);
-      padding: 10px 16px;
+      padding: 9px 13px;
       border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.85rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .tab-btn.active {
+    .main-tab-btn.active {
       background: var(--primary);
       color: #ffffff;
       border-color: var(--primary);
     }
 
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    .main-panel { display: none; }
+    .main-panel.active { display: block; }
+
+    /* Subpestañas dentro de la pestaña principal de Semillas */
+    .subtabs-bar {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .subtabs-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .subtab-btn {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .subtab-panel { display: none; }
+    .subtab-panel.active { display: block; }
 
     .card {
       background: var(--surface);
@@ -142,9 +186,15 @@
     }
 
     .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.1rem;
+      margin: 0 0 10px;
+      font-size: 1.12rem;
       color: var(--primary);
+    }
+
+    .card-desc {
+      margin: 0 0 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
     }
 
     .filters-bar {
@@ -154,7 +204,7 @@
       margin-bottom: 14px;
     }
 
-    .input, .select {
+    .input, .select, .textarea {
       width: 100%;
       padding: 9px 11px;
       border: 1px solid var(--border);
@@ -162,7 +212,10 @@
       font-size: 0.88rem;
       background: #ffffff;
       color: var(--ink);
+      font-family: inherit;
     }
+
+    .textarea { min-height: 76px; resize: vertical; }
 
     .results-meta {
       display: flex;
@@ -222,7 +275,7 @@
     }
 
     .seed-id {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--muted);
       background: var(--surface-alt);
@@ -231,7 +284,7 @@
     }
 
     .seed-title {
-      margin: 5px 0 2px;
+      margin: 6px 0 2px;
       font-size: 1rem;
       font-weight: 700;
     }
@@ -239,6 +292,28 @@
     .seed-source {
       font-size: 0.8rem;
       color: var(--muted);
+    }
+
+    .seed-photo-thumb {
+      margin-top: 8px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .seed-photo-thumb img {
+      display: block;
+      width: 100%;
+      max-height: 185px;
+      object-fit: cover;
+    }
+
+    .seed-photo-caption {
+      font-size: 0.74rem;
+      color: var(--muted);
+      padding: 4px 8px;
+      background: var(--surface-alt);
     }
 
     .badge {
@@ -354,9 +429,7 @@
       font-size: 0.85rem;
     }
 
-    .zone-list li {
-      margin-bottom: 5px;
-    }
+    .zone-list li { margin-bottom: 5px; }
 
     .kpi-grid {
       display: grid;
@@ -430,25 +503,36 @@
       gap: 16px;
     }
 
-    .packet-box {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: flex-start;
-    }
-
-    .packet-box img {
-      max-width: 190px;
-      width: 100%;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
     .alert-list { display: grid; gap: 8px; }
     .alert-item { padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; }
     .alert-item.danger { background: var(--danger-bg); color: var(--danger-ink); }
     .alert-item.warn { background: var(--warn-bg); color: var(--warn-ink); }
     .alert-item.info { background: var(--info-bg); color: var(--info-ink); }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .check-item {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
 
     .modal-backdrop {
       position: fixed;
@@ -466,9 +550,9 @@
     .modal {
       background: var(--surface);
       border-radius: var(--radius);
-      max-width: 720px;
+      max-width: 740px;
       width: 100%;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
       padding: 20px;
       box-shadow: 0 12px 32px rgba(0,0,0,0.22);
@@ -498,194 +582,403 @@
     }
 
     .modal-grid .full { grid-column: 1 / -1; }
+
+    .photo-upload-box {
+      border: 1px dashed var(--border);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .photo-preview-wrap {
+      margin-top: 10px;
+      display: none;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .photo-preview-wrap.visible { display: flex; }
+
+    .photo-preview-wrap img {
+      max-width: 180px;
+      max-height: 150px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div>
-        <h1>Inventario de Semillas y Bulbos del Jardín (V4 · Planificador)</h1>
-        <p>43 referencias · Calendario mensual de siembra · Bancales y riego · Cohabitación</p>
+        <h1>Planificador General del Jardín · Semillas, Bancales, Riego y Proyectos</h1>
+        <p>Pestaña principal de Semillas con subpestañas 1–6 + 7 pestañas de planificación ampliada · Fotos de sobres en fichas</p>
       </div>
       <div class="topbar-actions">
         <button class="btn btn-primary" type="button" id="btn-export-json">Exportar JSON</button>
         <button class="btn" type="button" id="btn-export-csv">Exportar CSV</button>
-        <button class="btn" type="button" id="btn-reset">Restablecer V4</button>
+        <button class="btn" type="button" id="btn-reset">Restablecer Datos</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <nav class="nav-tabs" role="tablist">
-      <button class="tab-btn active" type="button" data-tab="inventario">1. Inventario y Cohabitación (43)</button>
-      <button class="tab-btn" type="button" data-tab="calendario">2. Planificación Mensual</button>
-      <button class="tab-btn" type="button" data-tab="bancales">3. Bancales y Zonas de Riego</button>
-      <button class="tab-btn" type="button" data-tab="dashboard">4. Resumen y Alertas</button>
-      <button class="tab-btn" type="button" data-tab="riego">5. Césped, Sustrato y Riego</button>
-      <button class="tab-btn" type="button" data-tab="subgrupos">6. Desglose por Subgrupo</button>
+    <!-- 8 PESTAÑAS PRINCIPALES: 1 principal de Semillas (con subpestañas 1..6) + 7 pestañas adicionales -->
+    <nav class="main-tabs" role="tablist" aria-label="Secciones principales del jardín">
+      <button class="main-tab-btn active" type="button" data-maintab="semillas-hub">Semillas y Bulbos (1–6)</button>
+      <button class="main-tab-btn" type="button" data-maintab="tab-bitacora">Bitácora y Siembra Real</button>
+      <button class="main-tab-btn" type="button" data-maintab="tab-semilleros">Semilleros y Germinación</button>
+      <button class="main-tab-btn" type="button" data-maintab="tab-sustratos">Sustratos, Compost y Enmiendas</button>
+      <button class="main-tab-btn" type="button" data-maintab="tab-plagas">Sanidad, Plagas y Polinizadores</button>
+      <button class="main-tab-btn" type="button" data-maintab="tab-poda">Poda, Frutales y Aromáticas</button>
+      <button class="main-tab-btn" type="button" data-maintab="tab-invernadero">Invernadero y Protección</button>
+      <button class="main-tab-btn" type="button" data-maintab="tab-compras">Compras, Tareas y Notas</button>
     </nav>
 
-    <section class="tab-panel active" id="panel-inventario">
-      <div class="card">
-        <div class="filters-bar">
-          <input class="input" type="search" id="search-input" placeholder="Buscar especie, lote, bancal, cohabitación..." />
-          <select class="select" id="filter-category">
-            <option value="">Todas las categorías</option>
-            <option value="Aromáticas y Medicinales">Aromáticas y Medicinales</option>
-            <option value="Hortalizas">Hortalizas</option>
-            <option value="Ornamental y Jardín">Ornamental y Jardín</option>
-          </select>
-          <select class="select" id="filter-subgroup">
-            <option value="">Todos los subgrupos</option>
-          </select>
-          <select class="select" id="filter-zone">
-            <option value="">Todos los bancales / zonas</option>
-          </select>
-          <select class="select" id="filter-status">
-            <option value="">Todos los estados / alertas</option>
-            <option value="Pendiente Siembra">Pendiente Siembra</option>
-            <option value="Revisar Germinación">Revisar Germinación</option>
-            <option value="Caducidad Próxima">Caducidad Próxima</option>
-            <option value="Revisar Foto">Revisar Foto</option>
-            <option value="Sembrado / En Cultivo">Sembrado / En Cultivo</option>
-          </select>
-        </div>
+    <!-- PESTAÑA PRINCIPAL: SEMILLAS Y BULBOS (CON SUBPESTAÑAS 1 A 6) -->
+    <section class="main-panel active" id="mainpanel-semillas-hub">
+      <div class="subtabs-bar" role="tablist" aria-label="Subpestañas de semillas">
+        <span class="subtabs-label">Subpestañas:</span>
+        <button class="subtab-btn active" type="button" data-subtab="inventario">1. Inventario y Cohabitación (43)</button>
+        <button class="subtab-btn" type="button" data-subtab="calendario">2. Planificación Mensual</button>
+        <button class="subtab-btn" type="button" data-subtab="bancales">3. Bancales y Zonas de Riego</button>
+        <button class="subtab-btn" type="button" data-subtab="dashboard">4. Resumen y Alertas</button>
+        <button class="subtab-btn" type="button" data-subtab="riego">5. Césped, Sustrato y Riego</button>
+        <button class="subtab-btn" type="button" data-subtab="subgrupos">6. Desglose por Subgrupo</button>
+      </div>
 
-        <div class="results-meta">
-          <div id="results-count">Mostrando 43 de 43 referencias</div>
-          <div style="display:flex; align-items:center; gap:10px;">
-            <button class="btn-sm" type="button" id="btn-clear-filters">Limpiar filtros</button>
-            <div class="view-toggle">
-              <button type="button" id="view-cards-btn" class="active">Tarjetas</button>
-              <button type="button" id="view-table-btn">Tabla completa</button>
+      <!-- SUBPESTAÑA 1 -->
+      <div class="subtab-panel active" id="subpanel-inventario">
+        <div class="card">
+          <div class="filters-bar">
+            <input class="input" type="search" id="search-input" placeholder="Buscar especie, lote, bancal, cohabitación..." />
+            <select class="select" id="filter-category">
+              <option value="">Todas las categorías</option>
+              <option value="Aromáticas y Medicinales">Aromáticas y Medicinales</option>
+              <option value="Hortalizas">Hortalizas</option>
+              <option value="Ornamental y Jardín">Ornamental y Jardín</option>
+            </select>
+            <select class="select" id="filter-subgroup">
+              <option value="">Todos los subgrupos</option>
+            </select>
+            <select class="select" id="filter-zone">
+              <option value="">Todos los bancales / zonas</option>
+            </select>
+            <select class="select" id="filter-status">
+              <option value="">Todos los estados / alertas</option>
+              <option value="Pendiente Siembra">Pendiente Siembra</option>
+              <option value="Revisar Germinación">Revisar Germinación</option>
+              <option value="Caducidad Próxima">Caducidad Próxima</option>
+              <option value="Revisar Foto">Revisar Foto</option>
+              <option value="Sembrado / En Cultivo">Sembrado / En Cultivo</option>
+            </select>
+          </div>
+
+          <div class="results-meta">
+            <div id="results-count">Mostrando 43 de 43 referencias</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button class="btn-sm" type="button" id="btn-clear-filters">Limpiar filtros</button>
+              <div class="view-toggle">
+                <button type="button" id="view-cards-btn" class="active">Tarjetas</button>
+                <button type="button" id="view-table-btn">Tabla completa</button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="cards-grid" id="seeds-cards-view"></div>
+        <div class="cards-grid" id="seeds-cards-view"></div>
 
-      <div class="table-wrap" id="seeds-table-view" style="display:none;">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Especie / Variedad</th>
-              <th>Bancal / Zona</th>
-              <th>Prod. / Caduc.</th>
-              <th>Gramos</th>
-              <th>Sup. (m²)</th>
-              <th>Siembra</th>
-              <th>Cosecha / Flor.</th>
-              <th>Riego</th>
-              <th>Cohabitar SÍ</th>
-              <th>Cohabitar NO</th>
-              <th>Estado</th>
-              <th>Acción</th>
-            </tr>
-          </thead>
-          <tbody id="seeds-table-body"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="tab-panel" id="panel-calendario">
-      <div class="card">
-        <h2>Calendario Mensual de Siembra / Plantación</h2>
-        <p style="margin-top:0; font-size:0.86rem; color:var(--muted);">Selecciona un mes para consultar qué referencias de tu inventario están en ventana de siembra o plantación, junto con su bancal asignado y requisitos de riego.</p>
-        <div class="month-pills" id="month-buttons"></div>
-        <div id="month-summary-banner" style="font-weight:700; margin-bottom:12px; color:var(--primary);"></div>
-        <div class="cards-grid" id="month-seeds-grid"></div>
-      </div>
-    </section>
-
-    <section class="tab-panel" id="panel-bancales">
-      <div class="card">
-        <h2>Asignación de Referencias por Bancal y Zona de Riego</h2>
-        <p style="margin-top:0; font-size:0.86rem; color:var(--muted);">Distribución orientativa sobre tus 7 bancales grandes (115 × 76 cm), 1 bancal pequeño (54 × 54 cm) y zonas ornamentales/goteo. Puedes reasignar cualquier referencia desde el botón «Editar».</p>
-      </div>
-      <div class="zones-grid" id="zones-grid"></div>
-    </section>
-
-    <section class="tab-panel" id="panel-dashboard">
-      <div class="kpi-grid" id="kpi-container"></div>
-      <div class="two-col">
-        <div class="card">
-          <h2>Alertas de Caducidad y Revisión Visual</h2>
-          <div class="alert-list" id="alerts-container"></div>
+        <div class="table-wrap" id="seeds-table-view" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Especie / Variedad</th>
+                <th>Bancal / Zona</th>
+                <th>Prod. / Caduc.</th>
+                <th>Gramos</th>
+                <th>Sup. (m²)</th>
+                <th>Siembra</th>
+                <th>Cosecha / Flor.</th>
+                <th>Riego</th>
+                <th>Cohabitar SÍ</th>
+                <th>Cohabitar NO</th>
+                <th>Estado</th>
+                <th>Foto</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="seeds-table-body"></tbody>
+          </table>
         </div>
+      </div>
+
+      <!-- SUBPESTAÑA 2 -->
+      <div class="subtab-panel" id="subpanel-calendario">
         <div class="card">
-          <h2>Referencia Visual del Sobre y Notas Compiladas</h2>
-          <div class="packet-box">
-            <img id="packet-img" alt="Ilustración de sobre de semillas" />
-            <div style="flex:1; min-width:220px; font-size:0.86rem;">
+          <h2>Calendario Mensual de Siembra / Plantación</h2>
+          <p class="card-desc">Selecciona un mes para consultar qué referencias de tu inventario están en ventana de siembra o plantación, junto con su bancal asignado y requisitos de riego.</p>
+          <div class="month-pills" id="month-buttons"></div>
+          <div id="month-summary-banner" style="font-weight:700; margin-bottom:12px; color:var(--primary);"></div>
+          <div class="cards-grid" id="month-seeds-grid"></div>
+        </div>
+      </div>
+
+      <!-- SUBPESTAÑA 3 -->
+      <div class="subtab-panel" id="subpanel-bancales">
+        <div class="card">
+          <h2>Asignación de Referencias por Bancal y Zona de Riego</h2>
+          <p class="card-desc">Distribución orientativa sobre tus 7 bancales grandes (115 × 76 cm), 1 bancal pequeño (54 × 54 cm) y zonas ornamentales/goteo. Puedes reasignar cualquier referencia o subir la foto del sobre desde «Cambiar».</p>
+        </div>
+        <div class="zones-grid" id="zones-grid"></div>
+      </div>
+
+      <!-- SUBPESTAÑA 4 -->
+      <div class="subtab-panel" id="subpanel-dashboard">
+        <div class="kpi-grid" id="kpi-container"></div>
+        <div class="two-col">
+          <div class="card">
+            <h2>Alertas de Caducidad y Revisión Visual</h2>
+            <div class="alert-list" id="alerts-container"></div>
+          </div>
+          <div class="card">
+            <h2>Notas de Inventario y Fotos de Sobres</h2>
+            <div style="font-size:0.86rem;">
               <p style="margin-top:0;"><strong>Fechas de sobres registradas:</strong> Producción/envasado entre 02/2023 y 07/2026 (y campaña 21/22 en anís); caducidades hasta 12/2031.</p>
               <p><strong>Compras a granel / envases:</strong> Apio (<code>SEM-01</code>), Cilantro (<code>SEM-02</code>) y Perejil (<code>SEM-03</code>) en tarros/recipientes sin fecha impresa.</p>
-              <p style="margin-bottom:0;"><strong>Persistencia local:</strong> Tus cambios de estado, bancal o notas se guardan automáticamente en este navegador.</p>
+              <p id="photos-counter-note"><strong>Fotos adjuntas en fichas:</strong> 0 de 43 referencias con foto subida.</p>
+              <p style="margin-bottom:0;"><strong>Persistencia local:</strong> Tus cambios, fotos de sobres y notas se guardan automáticamente en este navegador.</p>
             </div>
           </div>
         </div>
+        <div class="card">
+          <h2>Resumen por Categoría Principal</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Categoría Principal</th>
+                  <th>Referencias</th>
+                  <th>% del Total</th>
+                  <th>Gramos Registrados (g)</th>
+                  <th>Superficie Estimada (m²)</th>
+                  <th>Alertas / Pendientes</th>
+                </tr>
+              </thead>
+              <tbody id="category-summary-body"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
+
+      <!-- SUBPESTAÑA 5 -->
+      <div class="subtab-panel" id="subpanel-riego">
+        <div class="card">
+          <h2>Césped, Bancales, Sustrato y Sistema de Riego</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ámbito</th>
+                  <th>Elemento / Componente</th>
+                  <th>Especificación / Cantidad</th>
+                  <th>Zona / Aplicación</th>
+                  <th>Notas Operativas</th>
+                </tr>
+              </thead>
+              <tbody id="riego-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBPESTAÑA 6 -->
+      <div class="subtab-panel" id="subpanel-subgrupos">
+        <div class="card">
+          <h2>Desglose de Referencias por Subgrupo</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Categoría Principal</th>
+                  <th>Subgrupo / Tipo</th>
+                  <th>Nº Referencias</th>
+                  <th>% del Total</th>
+                </tr>
+              </thead>
+              <tbody id="subgroup-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA ADICIONAL 1: BITÁCORA Y SIEMBRA REAL -->
+    <section class="main-panel" id="mainpanel-tab-bitacora">
       <div class="card">
-        <h2>Resumen por Categoría Principal</h2>
+        <h2>Bitácora de Siembra, Trasplante y Cosecha</h2>
+        <p class="card-desc">Espacio preparado para registrar fechas reales de siembra, germinación, trasplante y cosecha de cada lote. Iremos rellenando y ajustando este bloque poco a poco.</p>
+        <div class="modal-grid" style="margin-bottom:14px;">
+          <div>
+            <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--muted); margin-bottom:3px;">Referencia / Especie</label>
+            <select class="select" id="log-seed-select"></select>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--muted); margin-bottom:3px;">Fecha</label>
+            <input class="input" type="date" id="log-date" />
+          </div>
+          <div>
+            <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--muted); margin-bottom:3px;">Acción</label>
+            <select class="select" id="log-action">
+              <option value="Siembra en semillero">Siembra en semillero</option>
+              <option value="Siembra directa">Siembra directa</option>
+              <option value="Germinación observada">Germinación observada</option>
+              <option value="Trasplante a bancal">Trasplante a bancal</option>
+              <option value="Cosecha / Recolección">Cosecha / Recolección</option>
+            </select>
+          </div>
+          <div class="full">
+            <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--muted); margin-bottom:3px;">Observaciones</label>
+            <input class="input" type="text" id="log-notes" placeholder="Ej. Bandeja interior, humedad controlada, bancal 1..." />
+          </div>
+        </div>
+        <button class="btn-sm" style="background:var(--primary); color:#fff; border-color:var(--primary);" type="button" id="btn-add-log">Añadir registro a bitácora</button>
+      </div>
+
+      <div class="card">
+        <h2>Registros Guardados</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Categoría Principal</th>
-                <th>Referencias</th>
-                <th>% del Total</th>
-                <th>Gramos Registrados (g)</th>
-                <th>Superficie Estimada (m²)</th>
-                <th>Alertas / Pendientes</th>
+                <th>Fecha</th>
+                <th>Referencia</th>
+                <th>Acción</th>
+                <th>Observaciones</th>
+                <th>Acción</th>
               </tr>
             </thead>
-            <tbody id="category-summary-body"></tbody>
+            <tbody id="logs-table-body"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <section class="tab-panel" id="panel-riego">
+    <!-- PESTAÑA ADICIONAL 2: SEMILLEROS Y GERMINACIÓN -->
+    <section class="main-panel" id="mainpanel-tab-semilleros">
       <div class="card">
-        <h2>Césped, Bancales, Sustrato y Sistema de Riego</h2>
+        <h2>Control de Semilleros, Pruebas de Germinación y Bandejas</h2>
+        <p class="card-desc">Seguimiento de semillas en bandeja/semillero, pruebas de viabilidad (como el anís vencido en 6/2024 o el eneldo próximo a 12/2026) y temperatura/profundidad.</p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Ámbito</th>
-                <th>Elemento / Componente</th>
-                <th>Especificación / Cantidad</th>
-                <th>Zona / Aplicación</th>
-                <th>Notas Operativas</th>
+                <th>ID</th>
+                <th>Especie</th>
+                <th>Estado Actual</th>
+                <th>Caducidad</th>
+                <th>Ventana Siembra</th>
+                <th>Notas de Germinación / Envase</th>
               </tr>
             </thead>
-            <tbody id="riego-table-body"></tbody>
+            <tbody id="germination-table-body"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <section class="tab-panel" id="panel-subgrupos">
+    <!-- PESTAÑA ADICIONAL 3: SUSTRATOS, COMPOST Y ENMIENDAS -->
+    <section class="main-panel" id="mainpanel-tab-sustratos">
       <div class="card">
-        <h2>Desglose de Referencias por Subgrupo</h2>
+        <h2>Sustratos, Compost, Estiércol, Perlita y Fibra de Coco</h2>
+        <p class="card-desc">Base de mezcla y reparto por bancales y zonas del jardín (ajustable a medida que definamos proporciones y volúmenes en detalle).</p>
+        <div class="two-col">
+          <div class="card" style="margin-bottom:0;">
+            <h2>Mezcla Base para Bancales y Zonas</h2>
+            <p class="card-desc">Anota o actualiza tus proporciones y recomendaciones de aireación/drenaje.</p>
+            <textarea class="textarea" id="substrate-notes-input"></textarea>
+            <div style="margin-top:10px;">
+              <button class="btn-sm" style="background:var(--primary); color:#fff; border-color:var(--primary);" type="button" id="btn-save-substrate">Guardar notas de sustrato</button>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <h2>Componentes Registrados</h2>
+            <ul class="zone-list" id="substrate-components-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA ADICIONAL 4: SANIDAD, PLAGAS Y POLINIZADORES -->
+    <section class="main-panel" id="mainpanel-tab-plagas">
+      <div class="card">
+        <h2>Sanidad Vegetal, Prevención de Plagas y Plantas Acompañantes</h2>
+        <p class="card-desc">Especies auxiliares presentes en el inventario que atraen polinizadores o acompañan cultivos, junto con espacio para anotaciones fitosanitarias.</p>
+        <div class="cards-grid" id="beneficials-grid"></div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA ADICIONAL 5: PODA, FRUTALES Y AROMÁTICAS -->
+    <section class="main-panel" id="mainpanel-tab-poda">
+      <div class="card">
+        <h2>Poda, Mantenimiento de Aromáticas, Perennes y Frutales</h2>
+        <p class="card-desc">Referencias perennes, aromáticas de corte y frutales/ornamentales de estructura en tu inventario para planificar podas, pinzados y divisiones.</p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Categoría Principal</th>
-                <th>Subgrupo / Tipo</th>
-                <th>Nº Referencias</th>
-                <th>% del Total</th>
+                <th>ID</th>
+                <th>Especie</th>
+                <th>Subgrupo</th>
+                <th>Cosecha / Floración</th>
+                <th>Riego</th>
+                <th>Zona Asignada</th>
               </tr>
             </thead>
-            <tbody id="subgroup-table-body"></tbody>
+            <tbody id="pruning-table-body"></tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA ADICIONAL 6: INVERNADERO Y PROTECCIÓN -->
+    <section class="main-panel" id="mainpanel-tab-invernadero">
+      <div class="card">
+        <h2>Invernadero, Protección Climática y Sombra</h2>
+        <p class="card-desc">Organización de cultivos de calor/abrigo, sombra estival y protección de bulbos/rizomas frente a exceso de humedad o frío.</p>
+        <div class="two-col">
+          <div class="card" style="margin-bottom:0;">
+            <h2>Notas de Invernadero y Protección</h2>
+            <textarea class="textarea" id="greenhouse-notes-input"></textarea>
+            <div style="margin-top:10px;">
+              <button class="btn-sm" style="background:var(--primary); color:#fff; border-color:var(--primary);" type="button" id="btn-save-greenhouse">Guardar notas de invernadero</button>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <h2>Bulbos, Cormos y Cultivos Sensibles</h2>
+            <ul class="zone-list" id="bulbs-protection-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA ADICIONAL 7: COMPRAS, TAREAS Y NOTAS -->
+    <section class="main-panel" id="mainpanel-tab-compras">
+      <div class="card">
+        <h2>Lista de Tareas y Compras Pendientes del Jardín</h2>
+        <p class="card-desc">Checklist editable para ir añadiendo tareas o compras según vayamos avanzando en las pestañas.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <input class="input" style="flex:1; min-width:220px;" type="text" id="new-task-input" placeholder="Nueva tarea o compra (ej. Etiquetas resistentes al sol para bancales)..." />
+          <button class="btn-sm" style="background:var(--primary); color:#fff; border-color:var(--primary);" type="button" id="btn-add-task">Añadir tarea</button>
+        </div>
+        <div class="checklist-grid" id="tasks-checklist"></div>
       </div>
     </section>
   </main>
 
+  <!-- MODAL DE EDICIÓN CON SUBIDA DE FOTO DEL SOBRE -->
   <div class="modal-backdrop" id="edit-modal">
     <div class="modal">
       <div class="modal-head">
@@ -695,6 +988,21 @@
       <form id="edit-form">
         <input type="hidden" id="edit-id" />
         <div class="modal-grid">
+          <div class="full photo-upload-box">
+            <label for="edit-photo-file">Foto del Sobre / Envase de Semillas o Bulbos</label>
+            <input class="input" type="file" id="edit-photo-file" accept="image/*" />
+            <div style="font-size:0.76rem; color:var(--muted); margin-top:4px;">
+              Selecciona una foto desde tu iPad o equipo. Se optimiza automáticamente y queda guardada en la ficha.
+            </div>
+            <div class="photo-preview-wrap" id="photo-preview-wrap">
+              <img id="edit-photo-preview" alt="Vista previa del sobre" />
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <span id="edit-photo-name" style="font-size:0.78rem; font-weight:600; color:var(--ink);"></span>
+                <button class="btn-sm" type="button" id="btn-remove-photo">Quitar foto del sobre</button>
+              </div>
+            </div>
+          </div>
+
           <div>
             <label for="edit-zone">Bancal / Zona de Riego Asignada</label>
             <input class="input" type="text" id="edit-zone" />
@@ -758,25 +1066,46 @@
     </div>
   </div>
 
-  <script id="seed-data" type="application/json">{"title": "Inventario de Semillas y Bulbos del Jardín (V4 · Planificador)", "subtitle": "43 referencias · Calendario mensual de siembra · Asignación por bancal y riego · Cohabitación", "illustrationB64": "", "seeds": [{"id": "SEM-01", "category": "Aromáticas y Medicinales", "subgroup": "Apiáceas / Condimento", "name": "كرافس (Apio — Apium graveolens)", "source": "Compra suelta / a granel (bote tapa azul)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.0, "sowingMonths": "Semillero/trasplante o directa (según clima)", "harvestTime": "~80–90 días a 4–5 meses; corte externo o entera", "watering": "Riego regular sin secar del todo (evita tallos fibrosos/amargos)", "cohabitYes": "Brásicas/coles, puerro/cebolla, tomate, judías, lechuga, espinaca, caléndula, manzanilla", "cohabitNo": "Otras umbelíferas: perejil, zanahoria, chirivía", "status": "Pendiente Siembra", "notes": "Recién comprado suelto; verificar si son semillas viables o restos secos de hoja/tallo.", "assignedZone": "Bancal aromáticas (Goteo Netafim PCJ 2 L/h)", "activeMonths": [3, 4, 5]}, {"id": "SEM-02", "category": "Aromáticas y Medicinales", "subgroup": "Apiáceas / Condimento", "name": "قزبر (Cilantro — Coriandrum sativum)", "source": "Compra suelta / a granel (tarro tapa roja)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.0, "sowingMonths": "Preferiblemente directa (raíz pivotante sensible)", "harvestTime": "Hoja: ~30–60 días; semilla madura: ~75–100+ días", "watering": "Humedad moderada y regular; semisombra ligera en calor extremo", "cohabitYes": "Tomate, espinaca, lechuga, guisantes/judías, remolacha, zanahoria, eneldo, caléndula, capuchina", "cohabitNo": "Hinojo; evitar junto a cilantro ya espigado si buscas hoja tierna", "status": "Pendiente Siembra", "notes": "Semillas esféricas/estriadas típicas; comprobar viabilidad y ausencia de tratamiento.", "assignedZone": "Bancal aromáticas (Goteo Netafim PCJ 2 L/h)", "activeMonths": [3, 4, 5]}, {"id": "SEM-03", "category": "Aromáticas y Medicinales", "subgroup": "Apiáceas / Condimento", "name": "معدنوس (Perejil — Petroselinum crispum)", "source": "Tarro de cristal (tapa metálica cuadros rojos/blancos)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.0, "sowingMonths": "Directa o semillero/maceta (0,5–1 cm; 14–28 días)", "harvestTime": "~60–90 días; cortar tallos exteriores dejando cogollo central", "watering": "Humedad constante hasta germinar y riego regular después; sol/semisombra", "cohabitYes": "Tomate, pimiento, espárrago, cebolla/puerro, maíz, rábano, rosas", "cohabitNo": "Otras umbelíferas (zanahoria, apio, chirivía); lechuga o menta en cercanía estrecha", "status": "Pendiente Siembra", "notes": "Semillas estriadas y restos finos en tapa; remojar 12–24 h en agua tibia acelera.", "assignedZone": "Bancal aromáticas (Goteo Netafim PCJ 2 L/h)", "activeMonths": [3, 4, 5]}, {"id": "SEM-04", "category": "Ornamental y Jardín", "subgroup": "Flores de Temporada", "name": "Girasol para pipas (Helianthus annuus)", "source": "Batlle · Lote 002/NE161 · Ref 097337BOLS", "packDate": "02/2023", "expiryDate": "12/2028", "grams": 2.0, "surface": 2.0, "sowingMonths": "Mar–May (directa 2–3 cm; 10–12 días a 8–15 °C)", "harvestTime": "~90–120 días (final verano / otoño: sep–oct)", "watering": "Humedad hasta emergencia y riego regular; reducir al secar capítulo", "cohabitYes": "Pepino, calabacín, melón, maíz, judías de enrame, caléndula, capuchina", "cohabitNo": "Patata; judías enanas muy pegadas si sombrea en exceso", "status": "Pendiente Siembra", "notes": "Híbrido pipa grande (2–3 cm); marco 75x15 cm (dorso) / 40x50 cm (frontal).", "assignedZone": "Bancales 5–6 (115x76 cm · Entutorado/trepadora · Goteo 2 L/h)", "activeMonths": [3, 4, 5]}, {"id": "SEM-05", "category": "Hortalizas", "subgroup": "Solanáceas (Tomate)", "name": "Tomate de Colgar · Selección Domingo", "source": "Batlle Bio (Semillas Ecológicas)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 2.0, "sowingMonths": "Primavera (semillero/trasplante; ciclo cálido)", "harvestTime": "Estival/otoñal (~75–100 días según variedad)", "watering": "Goteo regular al pie (2 L/h); evitar mojar follaje", "cohabitYes": "Albahaca, perejil, zanahoria, caléndula, cebollino, borraja", "cohabitNo": "Patata, col/brásicas muy próximas", "status": "Pendiente Siembra", "notes": "Registrado en el inventario del cuaderno de huerto; entutorado firme.", "assignedZone": "Bancales 3–4 (115x76 cm · Solanáceas · Goteo 2 L/h)", "activeMonths": [3, 4, 5]}, {"id": "SEM-06", "category": "Hortalizas", "subgroup": "Cucurbitáceas", "name": "Pepino Marketmore 70", "source": "Planeta Huerto (Semillas Ecológicas)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.5, "sowingMonths": "Primavera / inicio verano (suelo templado)", "harvestTime": "~50–70 días; cosecha frecuente de frutos tiernos", "watering": "Goteo regular; humedad uniforme sin charcos", "cohabitYes": "Judía, maíz, guisante, rábano, eneldo, caléndula", "cohabitNo": "Melón/calabacín muy apretados, patata, menta invasora", "status": "Pendiente Siembra", "notes": "Registrado en el inventario del cuaderno; tutorado vertical recomendado.", "assignedZone": "Bancales 5–6 (115x76 cm · Entutorado/trepadora · Goteo 2 L/h)", "activeMonths": [3, 4, 5, 6, 7, 8]}, {"id": "SEM-07", "category": "Hortalizas", "subgroup": "Solanáceas (Tomate)", "name": "Tomate Marmande Raf", "source": "Planeta Huerto (Semillas Ecológicas)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 2.0, "sowingMonths": "Primavera (semillero/trasplante)", "harvestTime": "~80–105 días; entutorar por peso de frutos", "watering": "Goteo regular al pie (2 L/h); drenaje óptimo", "cohabitYes": "Albahaca, perejil, zanahoria, caléndula, cebollino", "cohabitNo": "Col, patata, hinojo en proximidad estrecha", "status": "Pendiente Siembra", "notes": "Registrado en el inventario del cuaderno; excelente sabor en suelo fértil.", "assignedZone": "Bancales 3–4 (115x76 cm · Solanáceas · Goteo 2 L/h)", "activeMonths": [3, 4, 5]}, {"id": "SEM-08", "category": "Hortalizas", "subgroup": "Solanáceas (Tomate)", "name": "Tomate Tres Cantos Gigante Rosa", "source": "Planeta Huerto (Semillas Ecológicas)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 2.0, "sowingMonths": "Primavera (semillero/trasplante)", "harvestTime": "~85–110 días; frutos grandes, entutorar bien", "watering": "Goteo regular al pie (2 L/h); evitar estrés hídrico", "cohabitYes": "Albahaca, cebollino, borraja, caléndula", "cohabitNo": "Patata, brásicas densas", "status": "Pendiente Siembra", "notes": "Registrado en el inventario del cuaderno; tutorado reforzado.", "assignedZone": "Bancales 3–4 (115x76 cm · Solanáceas · Goteo 2 L/h)", "activeMonths": [3, 4, 5]}, {"id": "SEM-09", "category": "Aromáticas y Medicinales", "subgroup": "Culinarias de Hoja", "name": "Albahaca Genovesa Hoja Grande (Planeta Huerto)", "source": "Planeta Huerto Bio · Lote PE430122108028A · Ref 667301BOLSPH", "packDate": "07/2026", "expiryDate": "12/2031", "grams": null, "surface": 1.0, "sowingMonths": "Mar–Ago (6–8 días a 15–18 °C; 0–0,5 cm)", "harvestTime": "May–Oct (~45–60 días hojas tiernas); pinzar flores", "watering": "Riego regular sin encharcar; semisombra ligera en calor extremo", "cohabitYes": "Tomate, pimiento, berenjena, calabacín, espárrago, caléndula", "cohabitNo": "Ruda y salvia en cercanía estrecha", "status": "Pendiente Siembra", "notes": "Peso neto en blanco en sobre; marco 25x25 cm; ES-ECO-019-CT.", "assignedZone": "Bancal aromáticas (Goteo Netafim PCJ 2 L/h)", "activeMonths": [3, 4, 5, 8]}, {"id": "SEM-10", "category": "Aromáticas y Medicinales", "subgroup": "Medicinales y Flores", "name": "Valeriana (Valeriana officinalis)", "source": "Batlle Medicinales · Lote 657014 · Ref 657014BOLS", "packDate": "02/2023", "expiryDate": "12/2028", "grams": 0.25, "surface": 1.5, "sowingMonths": "Primavera (15–18 días a 15 °C; 0–0,3 cm)", "harvestTime": "Verano/otoño del 2.º año (rizoma); perenne", "watering": "Regular para mantener suelo fresco sin encharcar", "cohabitYes": "Tomate, pimiento, patata, zanahoria, repollo (en borde/lateral fijo)", "cohabitNo": "Plantas de suelo muy seco y pobre (lavanda, romero, tomillo)", "status": "Pendiente Siembra", "notes": "1.500 sem/g; marco ~30–40 x 40–50 cm; ES-ECO-019-CT.", "assignedZone": "Bancal pequeño (54x54 cm) / Zona contenida o rocalla", "activeMonths": [3, 4, 5]}, {"id": "SEM-11", "category": "Hortalizas", "subgroup": "Cucurbitáceas / Fibra", "name": "Calabaza Luffa Planta Esponjas (Luffa aegyptiaca)", "source": "Batlle · Lote PL356/12/1382A · Ref 095001BOLS", "packDate": "07/2026", "expiryDate": "12/2031", "grams": null, "surface": 2.5, "sowingMonths": "Mar–Abr (semillero abrigado; trasplante fin mayo; >=16 °C)", "harvestTime": "~120–180 días (final verano/otoño; floración prim/otoño)", "watering": "Regular en crecimiento; reducir al madurar/secar esponja", "cohabitYes": "Maíz, judías/guisantes, girasol, rábano, lechuga, caléndula, capuchina", "cohabitNo": "Otras cucurbitáceas (pepino, calabacín, melón, calabaza); cultivos muy sombreados", "status": "Pendiente Siembra", "notes": "Peso en blanco; trepadora 5–6 m (revisar 80cm frontal); 10 sem/g.", "assignedZone": "Bancales 5–6 (115x76 cm · Entutorado/trepadora · Goteo 2 L/h)", "activeMonths": [3, 4, 5]}, {"id": "SEM-12", "category": "Hortalizas", "subgroup": "Hojas Verdes", "name": "Espinaca Gigante de Invierno (Spinacia oleracea)", "source": "Planeta Huerto Bio · Lote 002/RE064 · Ref 653501BOLSPH", "packDate": "11/2025", "expiryDate": "12/2030", "grams": 2.5, "surface": 1.5, "sowingMonths": "Ene–Abr y Ago–Dic (10–12 días a 8 °C; 1–2 cm)", "harvestTime": "Ene–May y Oct–Dic (~45–60 días); aclareo 10–15 cm", "watering": "Regular manteniendo humedad moderada sin encharcar", "cohabitYes": "Fresa, judías/guisantes, coliflor/brócoli/repollo, rábano, apio, lechuga, caléndula", "cohabitNo": "Remolacha y acelga (misma familia Amaranthaceae); hinojo", "status": "Pendiente Siembra", "notes": "100 sem/g; marco 40x20 cm; resistente al espigado; ES-ECO-019-CT.", "assignedZone": "Bancales 1–2 (115x76 cm · Hortalizas hoja/raíz · Goteo 2 L/h)", "activeMonths": [1, 2, 4, 8, 12]}, {"id": "SEM-13", "category": "Ornamental y Jardín", "subgroup": "Frutal de Jardín", "name": "Fresones Cuatro Estaciones (Fragaria sp.)", "source": "Batlle · Lote 201213.33 · Ref 0326M5/1000", "packDate": "04/2026", "expiryDate": "12/2031", "grams": 0.4, "surface": 1.5, "sowingMonths": "Abr–May (semillero, trasplante ~8 cm; 10–12 días a 10 °C)", "harvestTime": "Jun–Jul año siguiente (o ver/otoño según establecimiento)", "watering": "Regular sin mojar en exceso frutos maduros; buen drenaje", "cohabitYes": "Espinaca, lechuga, judías enanas, ajo, cebolla/puerro, borraja, caléndula, capuchina", "cohabitNo": "Brásicas/coles (repollo, brócoli, coliflor) y plantas de sombra densa", "status": "Pendiente Siembra", "notes": "2.000 sem/g; marco 10x15 cm; fruto dulce y sabroso.", "assignedZone": "Bancal 7 (115x76 cm · Perenne/borde · Goteo 2 L/h)", "activeMonths": [4, 5]}, {"id": "SEM-14", "category": "Hortalizas", "subgroup": "Brásicas", "name": "Coliflor Napoletano Gennarese (Brassica oleracea)", "source": "ROCALBA ECO · Lote 313334 · Ref SHEB1885", "packDate": "ND (Anál 01/26)", "expiryDate": "ND (Val 01/30)", "grams": 1.0, "surface": 2.0, "sowingMonths": "Semillero y trasplante (4–6 hojas; no envejecer en alveolo)", "harvestTime": "210 días a cosecha (otoño/invierno según pictograma)", "watering": "Constante y regular; evitar sequía o cambios bruscos en pella", "cohabitYes": "Apio, remolacha, espinaca, lechuga, cebolla/puerro, patata, eneldo, manzanilla, menta, caléndula", "cohabitNo": "Otras brásicas (brócoli, repollo, col rizada, rábano), fresa, tomate, pimiento", "status": "Pendiente Siembra", "notes": "Pella blanca 1,6–1,8 kg; marco 80x60 cm; suelo profundo y rico.", "assignedZone": "Bancales 1–2 (115x76 cm · Hortalizas hoja/raíz · Goteo 2 L/h)", "activeMonths": [3, 4, 5]}, {"id": "SEM-15", "category": "Hortalizas", "subgroup": "Perennes de Huerto", "name": "Espárrago Verde Mary Washington (Asparagus officinalis)", "source": "Batlle · Lote 002/R1117 · Ref 013302BOLS", "packDate": "01/2026", "expiryDate": "12/2031", "grams": 3.5, "surface": 2.0, "sowingMonths": "Feb–May (20–25 días a 15 °C; 1,5–2,5 cm prof.)", "harvestTime": "Desde 2.º año en otoño (o 2.º–3.º año según vigor; perenne)", "watering": "Regular sin saturar suelo; drenaje fundamental", "cohabitYes": "Tomate, perejil, albahaca, lechuga, fresa, caléndula (en bancal/lateral fijo)", "cohabitNo": "Cebolla, ajo, puerro y patata", "status": "Pendiente Siembra", "notes": "40–50 sem/g; marco 25x25 cm (ajustar en asiento permanente).", "assignedZone": "Bancal 7 (115x76 cm · Perenne/borde · Goteo 2 L/h)", "activeMonths": [2, 5]}, {"id": "SEM-16", "category": "Hortalizas", "subgroup": "Hojas Verdes (Lechuga)", "name": "Lechuga Mantecosa 4 Estaciones (Lactuca sativa)", "source": "Planeta Huerto Bio · Lote 002/PE033 · Ref 653716BOLSPH", "packDate": "10/2025", "expiryDate": "12/2030", "grams": 1.25, "surface": 1.5, "sowingMonths": "Ene–Abr y Ago–Dic (trasplante ~8 cm; 6–8 días a 6 °C)", "harvestTime": "Ene–May y Sep–Dic (~60–80 días; ~30–45 días tras trasplante)", "watering": "Frecuente y suave sin encharcar; evitar mojar cogollo", "cohabitYes": "Zanahoria, rábano, fresa, cebolla/puerro, pepino, tomate, albahaca, cilantro, caléndula", "cohabitNo": "Perejil en cercanía inmediata, apio pegado, sombra excesiva", "status": "Pendiente Siembra", "notes": "800 sem/g; marco 40x30 cm; ref. previa 1,38 €; ES-ECO-019-CT.", "assignedZone": "Bancales 1–2 (115x76 cm · Hortalizas hoja/raíz · Goteo 2 L/h)", "activeMonths": [1, 2, 4, 8, 12]}, {"id": "SEM-17", "category": "Hortalizas", "subgroup": "Bulbos y Tallos", "name": "Puerro Grueso de Carentan 3 (Allium porrum)", "source": "Planeta Huerto (Semillas Ecológicas)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.5, "sowingMonths": "Otoño/invierno o primavera (según ciclo del sobre)", "harvestTime": "~90–120 días; aporcar base del tallo", "watering": "Goteo moderado; suelo suelto para aporcar", "cohabitYes": "Zanahoria, lechuga, coliflor, tomate, fresa, acelga", "cohabitNo": "Otras aliáceas (cebolla, ajo, cebollino), leguminosas (guisantes, judías)", "status": "Pendiente Siembra", "notes": "Registrado en el inventario del cuaderno de huerto.", "assignedZone": "Bancales 1–2 (115x76 cm · Hortalizas hoja/raíz · Goteo 2 L/h)", "activeMonths": [1, 2, 3, 4, 5, 9, 10, 11, 12]}, {"id": "SEM-18", "category": "Aromáticas y Medicinales", "subgroup": "Medicinales y Flores", "name": "Borraja (Borago officinalis)", "source": "Batlle Medicinales", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.5, "sowingMonths": "Primavera / transición (siembra directa)", "harvestTime": "~55–70 días; flores y hojas tiernas", "watering": "Moderado; tolera calor moderado", "cohabitYes": "Tomate, fresa, pepino, calabacín, lechuga, caléndula", "cohabitNo": "Especies de suelo muy seco o sombra densa", "status": "Pendiente Siembra", "notes": "Registrado en el inventario del cuaderno; atrae polinizadores.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5]}, {"id": "SEM-19", "category": "Ornamental y Jardín", "subgroup": "Flores de Temporada", "name": "Caléndula Semi Alta Doble Variada (Calendula officinalis)", "source": "BATLLE", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.5, "sowingMonths": "Primavera / otoño (siembra directa o semillero)", "harvestTime": "~45–60 días; floración prolongada", "watering": "Ligero a moderado; adaptable y rústica", "cohabitYes": "Tomate, pepino, calabacín, lechuga, coliflor, brócoli, fresa, huerto general", "cohabitNo": "Especies que exijan sequía extrema sin riego inicial", "status": "Pendiente Siembra", "notes": "Registrado en el inventario; excelente flor compañera.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5, 9, 10, 11]}, {"id": "SEM-20", "category": "Hortalizas", "subgroup": "Cucurbitáceas y Fruto", "name": "Melón Piel de Sapo (Cucumis melo)", "source": "Planeta Huerto (Semillas Ecológicas)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 2.5, "sowingMonths": "Primavera (abrigado / calor)", "harvestTime": "~80–110 días según variedad y calor", "watering": "Goteo calibrado; reducir ligeramente al madurar frutos", "cohabitYes": "Caléndula, borraja, cebollino, maíz/tutor", "cohabitNo": "Patata, otras cucurbitáceas muy pegadas", "status": "Pendiente Siembra", "notes": "Registrado en el inventario del cuaderno; requiere sol y espacio.", "assignedZone": "Bancales 5–6 (115x76 cm · Entutorado/trepadora · Goteo 2 L/h)", "activeMonths": [3, 4, 5]}, {"id": "SEM-21", "category": "Aromáticas y Medicinales", "subgroup": "Medicinales y Flores", "name": "Manzanilla Camomila (Planeta Huerto)", "source": "Planeta Huerto (Semillas Ecológicas)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.0, "sowingMonths": "Primavera / otoño suave (superficial)", "harvestTime": "~60–80 días; recolectar capítulos abiertos", "watering": "Suave al inicio y moderado después; buen drenaje", "cohabitYes": "Coliflor, brócoli, repollo, cebolla, ajo, pepino, tomate, lechuga", "cohabitNo": "Plantas encharcadas o con sombra densa", "status": "Pendiente Siembra", "notes": "Registrado en el inventario del cuaderno (1.er registro manzanilla).", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5, 9, 10, 11]}, {"id": "SEM-22", "category": "Aromáticas y Medicinales", "subgroup": "Culinarias y Condimentos", "name": "Cebollino Praga (Allium schoenoprasum)", "source": "ROCALBA ECO · Lote 286278-IT · Ref SHEB1869", "packDate": "ND (Anál 06-26)", "expiryDate": "ND (Val 06-29)", "grams": 0.5, "surface": 1.0, "sowingMonths": "Invierno/primavera y transición verano (0,5–1 cm)", "harvestTime": "Primavera–otoño; cortar dejando 1/3 de altura", "watering": "Regular moderado sin saturar; suelos ligeros y soleados", "cohabitYes": "Zanahoria, tomate, fresa, lechuga, pepino, caléndula", "cohabitNo": "Otras aliáceas (cebolla, ajo, puerro), leguminosas bajas pegadas", "status": "Pendiente Siembra", "notes": "Perenne ~20 cm; marco 30x50 cm; flores malvas comestibles.", "assignedZone": "Bancal aromáticas (Goteo Netafim PCJ 2 L/h)", "activeMonths": [1, 2, 3, 4, 5, 6, 7, 8, 12]}, {"id": "SEM-23", "category": "Hortalizas", "subgroup": "Hojas Verdes", "name": "Acelga Verde Penca Blanca 3 (Beta vulgaris)", "source": "Planeta Huerto Bio · Lote 002/AE013 · Ref 652101BOLSPH", "packDate": "03/2024", "expiryDate": "12/2029", "grams": 2.5, "surface": 1.5, "sowingMonths": "Ene–Dic (directa aclarando o trasplante 4–6 hojas; 10–12 d a 10 °C)", "harvestTime": "Ene–Dic (~50–70 días); cortar hojas exteriores", "watering": "Regular manteniendo humedad moderada sin encharcar", "cohabitYes": "Cebolla, puerro, ajo, rábano, zanahoria, lechuga, judías, caléndula", "cohabitNo": "Remolacha y espinaca (misma familia Amaranthaceae)", "status": "Pendiente Siembra", "notes": "60 sem/g; marco 50x30 cm; pencas blancas anchas y tiernas.", "assignedZone": "Bancales 1–2 (115x76 cm · Hortalizas hoja/raíz · Goteo 2 L/h)", "activeMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}, {"id": "SEM-24", "category": "Hortalizas", "subgroup": "Brásicas", "name": "Brócoli Verde Calabrese Natalino (Brassica oleracea)", "source": "aGreen (Calidad Batlle) · Lote 002/M1066 · Ref 000130BOLSH", "packDate": "04/2023", "expiryDate": "12/2028", "grams": null, "surface": 2.0, "sowingMonths": "May–Ago (semillero; trasplante a 12 cm; 6–10 d a 10 °C)", "harvestTime": "A partir de 5 / 6 meses (cortar pella central compacta)", "watering": "Regular manteniendo humedad uniforme sin encharcar", "cohabitYes": "Apio, lechuga, cebolla/puerro, remolacha, patata, eneldo, manzanilla, menta, caléndula", "cohabitNo": "Otras brásicas (coliflor, repollo, col rizada, rábano), fresa, tomate, pimiento", "status": "Pendiente Siembra", "notes": "Peso en blanco; 300 sem/g; marco 80x50 cm; pella globosa compacta.", "assignedZone": "Bancales 1–2 (115x76 cm · Hortalizas hoja/raíz · Goteo 2 L/h)", "activeMonths": [5, 8]}, {"id": "SEM-25", "category": "Aromáticas y Medicinales", "subgroup": "Menta y Hierbabuena", "name": "Menta Spicata / Hierbabuena (Mentha spicata)", "source": "BATLLE · Lote 201213.61 · Ref 097326BOLS", "packDate": "04/2026", "expiryDate": "12/2031", "grams": 0.2, "surface": 1.0, "sowingMonths": "Feb–Jun (semillero/asiento; trasplante a 10 cm; 15–18 °C)", "harvestTime": "A partir de 3 meses (primavera, verano y otoño)", "watering": "Regular sin encharcar; mejor en maceta/contenida por estolones", "cohabitYes": "Coliflor, brócoli, repollo, tomate, guisantes (contenida en maceta)", "cohabitNo": "Perejil, manzanilla y cultivos de raíz/mata baja si invade por estolones", "status": "Pendiente Siembra", "notes": "12.000 sem/g; 30 cm (dorso) / 25x15 cm (frontal); 40–50 cm alto.", "assignedZone": "Bancal pequeño (54x54 cm) / Zona contenida o rocalla", "activeMonths": [2, 6, 7, 8]}, {"id": "SEM-26", "category": "Aromáticas y Medicinales", "subgroup": "Medicinales y Flores", "name": "Manzanilla Camomila (Matricaria chamomilla) [2.º sobre]", "source": "BATLLE · Lote 134217.11 · Ref 097304BOLS", "packDate": "11/2025", "expiryDate": "12/2030", "grams": null, "surface": 1.0, "sowingMonths": "Primavera (directa 0–0,3 cm, aclarar ~25 cm; 15–18 °C)", "harvestTime": "Jun–Sep (~60–80 días; recoger capítulos abiertos)", "watering": "Suave al inicio y moderado después; buen drenaje", "cohabitYes": "Coliflor, brócoli, repollo, cebolla, ajo, pepino, calabacín, tomate", "cohabitNo": "Plantas con suelos encharcados o sombra densa", "status": "Pendiente Siembra", "notes": "Peso en blanco; 10.000 sem/g; marco 25x25 cm; segundo sobre.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5]}, {"id": "SEM-27", "category": "Aromáticas y Medicinales", "subgroup": "Menta y Hierbabuena", "name": "Menta Piperita (Mentha piperita) [Unidad 1]", "source": "Planeta Huerto Bio · Lote P00233/SG7082 · Ref 667303BOLSPH", "packDate": "03/2024", "expiryDate": "12/2029", "grams": 0.05, "surface": 1.0, "sowingMonths": "Ene–Dic (semillero, trasplante ~8 cm; 0–0,5 cm; 15–18 °C)", "harvestTime": "Ene–Dic; secar hojas en sitio ventilado en manojos", "watering": "Regular sin encharcar; ideal en maceta/zona contenida", "cohabitYes": "Coliflor, brócoli, repollo, tomate (en maceta o contenida)", "cohabitNo": "Perejil, manzanilla y cultivos de porte bajo/raíz si se extiende libre", "status": "Pendiente Siembra", "notes": "12.000 sem/g; marco 20x15 cm; 40–50 cm alto; ES-ECO-019-CT.", "assignedZone": "Bancal pequeño (54x54 cm) / Zona contenida o rocalla", "activeMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}, {"id": "SEM-28", "category": "Aromáticas y Medicinales", "subgroup": "Menta y Hierbabuena", "name": "Menta Piperita (Mentha piperita) [Unidad 2 duplicada]", "source": "Planeta Huerto Bio · Lote P00233/SG7082 · Ref 667303BOLSPH", "packDate": "03/2024", "expiryDate": "12/2029", "grams": 0.05, "surface": 1.0, "sowingMonths": "Ene–Dic (semillero, trasplante ~8 cm; 0–0,5 cm; 15–18 °C)", "harvestTime": "Ene–Dic; multiplicar por esqueje/división para fidelidad", "watering": "Regular sin encharcar; ideal en maceta/zona contenida", "cohabitYes": "Coliflor, brócoli, repollo, tomate (en maceta o contenida)", "cohabitNo": "Perejil, manzanilla y cultivos de porte bajo/raíz si se extiende libre", "status": "Pendiente Siembra", "notes": "Segundo sobre idéntico de Menta Piperita; 12.000 sem/g.", "assignedZone": "Bancal pequeño (54x54 cm) / Zona contenida o rocalla", "activeMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}, {"id": "SEM-29", "category": "Ornamental y Jardín", "subgroup": "Arbustivas Aromáticas", "name": "Lavanda Officinalis (Lavandula officinalis)", "source": "BATLLE · Lote PL2302105072A · Ref 097303BOLS", "packDate": "11/2025", "expiryDate": "12/2030", "grams": null, "surface": 2.0, "sowingMonths": "Abr–May (asiento en líneas 40 cm, aclarar 30 cm; 15–18 °C)", "harvestTime": "A partir de verano (cosecha verano/otoño)", "watering": "Moderado y espaciado una vez establecida; drenaje excelente", "cohabitYes": "Romero, salvia, tomillo, orégano, caléndula, polinizadores en sol", "cohabitNo": "Plantas de suelos húmedos/encharcados (apio, lechuga) o sombra densa", "status": "Pendiente Siembra", "notes": "Peso en blanco; 1.000 sem/g; marco 100x100 cm frontal; perfume/cocina.", "assignedZone": "Bancal pequeño (54x54 cm) / Zona contenida o rocalla", "activeMonths": [4, 5]}, {"id": "SEM-30", "category": "Aromáticas y Medicinales", "subgroup": "Culinarias de Hoja", "name": "Albahaca / Manjericão Genovesa Hoja Grande (BATLLE BiO)", "source": "BATLLE BiO · Lote PL430122105028A · Ref 667301BOLSBB", "packDate": "04/2026", "expiryDate": "12/2031", "grams": null, "surface": 1.0, "sowingMonths": "Mar–May (directa o semillero; 6–8 días a 15–18 °C)", "harvestTime": "A partir de 5 meses (cosecha ver/otoño; pinzar flores)", "watering": "Regular manteniendo humedad moderada sin encharcar", "cohabitYes": "Tomate, pimiento, berenjena, calabacín, pepino, lechuga, espárrago, caléndula", "cohabitNo": "Ruda y cultivos con riego/sombra muy opuestos", "status": "Pendiente Siembra", "notes": "Peso no legible; 600 sem/g; 50x10 cm dorso / 25x25 cm frontal.", "assignedZone": "Bancal aromáticas (Goteo Netafim PCJ 2 L/h)", "activeMonths": [3, 4, 5]}, {"id": "SEM-31", "category": "Aromáticas y Medicinales", "subgroup": "Culinarias y Condimentos", "name": "Anís Verde Común (Pimpinella anisum L.)", "source": "La Semiorto Sementi / PHYTO SOUSS · Lote Z9E50 · Ref 651", "packDate": "21/22 (campaña)", "expiryDate": "6/2024 (VENCIDA)", "grams": 3.0, "surface": 1.0, "sowingMonths": "Mar–Abr (evitar heladas tardías; ~30 días germinación)", "harvestTime": "Floración inicio verano; semillas fin verano/inicio otoño (~90–120 d)", "watering": "Moderado; suelo ligero y bien drenado sin encharcar", "cohabitYes": "Cilantro, eneldo, alcaravea, hortalizas de sol y buen drenaje", "cohabitNo": "Suelos pesados/encharcados o plantas de sombra intensa", "status": "Revisar Germinación", "notes": "ALERTA CADUCIDAD 6/2024: hacer prueba de germinación antes de sembrar.", "assignedZone": "Bancal aromáticas (Goteo Netafim PCJ 2 L/h)", "activeMonths": [3, 4, 5]}, {"id": "SEM-32", "category": "Ornamental y Jardín", "subgroup": "Xerófitas y Suculentas", "name": "Cactus Variados / Cacto e plantas gordas", "source": "Auchan (Alcampo) · Lote 366489 · Ref 091201BOLSAU", "packDate": "07/2022", "expiryDate": "12/2027", "grams": 0.4, "surface": 1.5, "sowingMonths": "Todo el año (dorso) / Prim–Ver–Oto (frontal); 21 °C", "harvestTime": "Floración después del 3.er año; altura 15–20 cm", "watering": "Muy bajo / espaciado tras enraizar; sustrato muy drenante", "cohabitYes": "Otros cactus, plantas crasas y suculentas en rocalla o maceta", "cohabitNo": "Hortalizas de huerto, césped o suelos húmedos/encharcados", "status": "Pendiente Siembra", "notes": "1.800 sem/g; semillero templado/húmedo/poca luz inicial.", "assignedZone": "Bancal pequeño (54x54 cm) / Zona contenida o rocalla", "activeMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}, {"id": "SEM-33", "category": "Aromáticas y Medicinales", "subgroup": "Culinarias y Condimentos", "name": "Eneldo Mammoth (Anethum graveolens L.)", "source": "NOJAUS SĖKLOS · Lote 22046 · Ref 1710", "packDate": "ND", "expiryDate": "2026.12 (PRÓXIMA)", "grams": 3.0, "surface": 1.5, "sowingMonths": "IV–VI–VIII–IX (II en 1–2 cm); 0,5 cm y 1–2 cm prof.", "harvestTime": "Cosecha IV–IX (~40–55 d hoja; ~70–90+ d umbelas)", "watering": "Regular con humedad moderada sin encharcar; sol/semisombra", "cohabitYes": "Pepino, coliflor, brócoli, repollo, cebolla, lechuga, maíz", "cohabitNo": "Zanahoria, hinojo (posible cruce/interferencia), tomate/pimiento adulto", "status": "Caducidad Próxima", "notes": "Best before 12/2026; altura 90–120 cm; ideal conservas/pepinos.", "assignedZone": "Bancal aromáticas (Goteo Netafim PCJ 2 L/h)", "activeMonths": [2, 4, 6, 8, 9]}, {"id": "SEM-34", "category": "Hortalizas", "subgroup": "Hojas Verdes", "name": "Acelga Roja / Rhubarb Chard (Beta vulgaris L.)", "source": "SEMILLAS BATLLE S.A. · Lote 002/PID00", "packDate": "02/2026", "expiryDate": "12/2031", "grams": null, "surface": 1.5, "sowingMonths": "Todo el año (directa aclarando 50x30 cm; 10–12 d a 10 °C)", "harvestTime": "A partir de 3/4 meses (todo el año); hojas exteriores", "watering": "Regular manteniendo humedad moderada sin encharcar", "cohabitYes": "Cebolla, puerro, ajo, rábano, zanahoria, lechuga, judías, caléndula", "cohabitNo": "Remolacha y espinaca (misma familia Amaranthaceae)", "status": "Pendiente Siembra", "notes": "Peso en blanco; 60 sem/g; hojas verdes y pencas rojo intenso.", "assignedZone": "Bancales 1–2 (115x76 cm · Hortalizas hoja/raíz · Goteo 2 L/h)", "activeMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}, {"id": "SEM-35", "category": "Hortalizas", "subgroup": "Bulbos y Tallos", "name": "Cardon Plein Blanc Interme (Cynara cardunculus)", "source": "AMOUD BLADI · Lote 441101/19", "packDate": "12/2025", "expiryDate": "12/2029", "grams": 5.0, "surface": 2.0, "sowingMonths": "Calendario frontal (primavera–verano temprano; 1–2 cm)", "harvestTime": "Calendario frontal (otoño–invierno; ~3–5 meses)", "watering": "Regular sin encharcar; blanqueo de pencas antes de cosecha", "cohabitYes": "Legumbres bajas (judía enana/guisante inicial), lechuga, aromáticas/flores", "cohabitNo": "Alcachofa y otros cardos en cercanía estrecha; cultivos sombreados", "status": "Pendiente Siembra", "notes": "5 g; sin tratamiento; separación recomendada ~80–100 cm.", "assignedZone": "Bancales 1–2 (115x76 cm · Hortalizas hoja/raíz · Goteo 2 L/h)", "activeMonths": [3, 4, 5, 6, 7, 8]}, {"id": "SEM-36", "category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos", "name": "Acidanthera Murielae / Gladiolus callianthus (10 cormos)", "source": "BUDGET garden (florex.nl) · Cód M140813040325", "packDate": "ND", "expiryDate": "ND (difuminado)", "grams": null, "surface": 1.0, "sowingMonths": "Primavera (8–10 cm prof., 10–15 cm separación); 70 cm alto", "harvestTime": "Floración VII–X; extraer cormos si hay heladas invernales", "watering": "Regular moderado sin encharcar; drenaje bueno", "cohabitYes": "Ornamentales, vivaces y flores de sol o semisombra luminosa", "cohabitNo": "Plantas con encharcamientos constantes o suelos muy húmedos", "status": "Pendiente Siembra", "notes": "10 cormos; gladiolo aromático; confirmar código/caducidad en bolsa.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5, 9, 10, 11]}, {"id": "SEM-37", "category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos", "name": "Gladiolus Grandiflora Purple (5 cormos)", "source": "BUDGET garden (florex.nl) · Plant Passport NL-134005824", "packDate": "ND", "expiryDate": "ND (difuminado)", "grams": null, "surface": 1.0, "sowingMonths": "Primavera (8–12 cm prof., 10–15 cm separación); 80–100 cm alto", "harvestTime": "Floración VII–IX; entutorar si hay viento", "watering": "Regular moderado sin encharcar; drenaje óptimo", "cohabitYes": "Ornamentales y flores de pleno sol y buen drenaje", "cohabitNo": "Plantas de suelos muy húmedos o encharcados", "status": "Pendiente Siembra", "notes": "5 cormos; confirmar lote/fecha en bolsa superior física.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5, 9, 10, 11]}, {"id": "SEM-38", "category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos", "name": "Lilium Asiatic White (1 bulbo)", "source": "BUDGET garden (florex.nl) · Plant Passport NL-134005824", "packDate": "ND", "expiryDate": "ND (difuminado)", "grams": null, "surface": 1.0, "sowingMonths": "Primavera o clima suave (10–15 cm prof.); 70 cm alto", "harvestTime": "Floración VI–VIII; cortar tallo sin quitar todas las hojas", "watering": "Regular sin encharcar; base fresca y buen drenaje", "cohabitYes": "Ornamentales y vivaces de sol o semisombra luminosa", "cohabitNo": "Suelos pesados/encharcados; precaución si hay gatos (toxicidad Lilium)", "status": "Pendiente Siembra", "notes": "1 bulbo; confirmar lote/fecha en bolsa superior física.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5]}, {"id": "SEM-39", "category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos", "name": "Dalia (Dahlia spp. — envase floral rosa/asalmonado)", "source": "Florex BV (sustainablesuppliers.nl · Grootebroek)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.5, "sowingMonths": "Primavera tras heladas (10–15 cm prof.; 40–80+ cm sep.)", "harvestTime": "Mediadios/finales de verano a otoño; retirar flores marchitas", "watering": "Moderado y regular sin encharcar; pleno sol", "cohabitYes": "Ornamentales y flores de sol directo y buen drenaje", "cohabitNo": "Suelos encharcados o riegos muy pesados antes de brotar", "status": "Revisar Foto", "notes": "Anverso borroso/recortado en foto previa; conviene confirmar variedad/cantidad.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5, 9, 10, 11]}, {"id": "SEM-40", "category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos", "name": "Dalia doble — Ref. BG-118 (Dahlia spp.)", "source": "sustainablesuppliers.nl (PEFC) · Ref BG-118 · EAN 8713339340007", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.5, "sowingMonths": "Primavera tras heladas (pictograma 30 cm / 10 cm)", "harvestTime": "Verano–otoño; extraer/proteger tubérculo si hay heladas", "watering": "Moderado sin encharcar; pleno sol y buen drenaje", "cohabitYes": "Ornamentales y flores de pleno sol y buen drenaje", "cohabitNo": "Suelos encharcados o excesos de humedad invernal", "status": "Pendiente Siembra", "notes": "Reverso con bolsa; lote y cantidad parcialmente tapados por plástico.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5]}, {"id": "SEM-41", "category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos", "name": "Asiatic Lily — Ref. BG-346 (Lilium spp.)", "source": "sustainablesuppliers.nl (PEFC) · Ref BG-346 · EAN 8713339340007", "packDate": "ND (12/24?)", "expiryDate": "ND", "grams": null, "surface": 1.0, "sowingMonths": "Primavera o clima suave (pictograma 20–30 cm)", "harvestTime": "Verano; precaucion si hay gatos (toxicidad Lilium)", "watering": "Moderado sin encharcar; sol o semisombra luminosa", "cohabitYes": "Ornamentales y vivaces de buen drenaje", "cohabitNo": "Suelos encharcados o mal drenados", "status": "Pendiente Siembra", "notes": "Reverso con bolsa; cifra 12/24 o similar en esquina superior derecha poco nítida.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5]}, {"id": "SEM-42", "category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos", "name": "Envase no identificado por desenfoque (media-413C21F0)", "source": "Cabecera roja (PEFC / sustainablesuppliers.nl)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.0, "sowingMonths": "ND (pendiente de foto nítida)", "harvestTime": "ND (pendiente de foto nítida)", "watering": "Según especie del envase una vez identificado", "cohabitYes": "Según especie del envase una vez identificado", "cohabitNo": "Según especie del envase una vez identificado", "status": "Revisar Foto", "notes": "Foto de reverso desenfocada; subir toma enfocada para identificar.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5]}, {"id": "SEM-43", "category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos", "name": "Gladiolo / Gladiolus — Ref. BG-502 (Gladiolus spp.)", "source": "sustainablesuppliers.nl (PEFC) · Ref BG-502 · EAN 8713339340007", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.0, "sowingMonths": "Primavera en zona soleada y drenada (pictograma 12 cm)", "harvestTime": "Verano; extraer/conservar cormos si hay heladas", "watering": "Moderado sin encharcar; buen drenaje", "cohabitYes": "Ornamentales y flores de pleno sol", "cohabitNo": "Suelos encharcados o muy húmedos", "status": "Pendiente Siembra", "notes": "Reverso con bolsa 100 % reciclada; lote y cantidad tapados por plástico.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5]}], "riego": [{"scope": "Césped", "element": "Pradera japonesa", "spec": "500 g", "zone": "Zonas de césped (Sector A en L / Sector B)", "notes": "Requiere preparación exhaustiva del terreno, aireado y nivelado."}, {"scope": "Césped", "element": "Dichondra repens", "spec": "200 g", "zone": "Zona de dichondra", "notes": "Sin riego asignado en la configuración actual."}, {"scope": "Césped", "element": "Mezcla para zonas sombreadas", "spec": "1 kg", "zone": "Áreas con sombra del jardín", "notes": "Adaptada a menor radiación solar directa."}, {"scope": "Bancales y Huerto", "element": "Bancales grandes", "spec": "7 unidades (115 x 76 cm)", "zone": "Zona de huerto", "notes": "Red de goteo autocompensante integrada."}, {"scope": "Bancales y Huerto", "element": "Bancal pequeño", "spec": "1 unidad (54 x 54 cm)", "zone": "Zona de huerto / complemento", "notes": "Integrado en la planificación de cultivos."}, {"scope": "Riego", "element": "Programador", "spec": "Rain Bird ESP-TM2 (4 estaciones)", "zone": "Control general de riego", "notes": "Automatización por sectores/estaciones."}, {"scope": "Riego", "element": "Goteros autocompensantes", "spec": "Netafim PCJ (2 L/h)", "zone": "Huerto y hierbas aromáticas", "notes": "Caudal constante para hortalizas y aromáticas."}, {"scope": "Riego", "element": "Difusores", "spec": "Rain Bird UNI-Spray", "zone": "Zonas de césped", "notes": "Cobertura por aspersión en áreas de césped."}, {"scope": "Sustrato y Suelo", "element": "Perlita y fibra de coco", "spec": "Reparto optimizado en todo el jardín", "zone": "Suelo arcilloso del jardín", "notes": "Mejora aireación y drenaje en suelo arcilloso."}], "subgroups": [{"category": "Aromáticas y Medicinales", "subgroup": "Apiáceas / Condimento"}, {"category": "Aromáticas y Medicinales", "subgroup": "Culinarias de Hoja"}, {"category": "Aromáticas y Medicinales", "subgroup": "Culinarias y Condimentos"}, {"category": "Aromáticas y Medicinales", "subgroup": "Medicinales y Flores"}, {"category": "Aromáticas y Medicinales", "subgroup": "Menta y Hierbabuena"}, {"category": "Hortalizas", "subgroup": "Brásicas"}, {"category": "Hortalizas", "subgroup": "Bulbos y Tallos"}, {"category": "Hortalizas", "subgroup": "Cucurbitáceas"}, {"category": "Hortalizas", "subgroup": "Cucurbitáceas / Fibra"}, {"category": "Hortalizas", "subgroup": "Cucurbitáceas y Fruto"}, {"category": "Hortalizas", "subgroup": "Hojas Verdes"}, {"category": "Hortalizas", "subgroup": "Hojas Verdes (Lechuga)"}, {"category": "Hortalizas", "subgroup": "Perennes de Huerto"}, {"category": "Hortalizas", "subgroup": "Solanáceas (Tomate)"}, {"category": "Ornamental y Jardín", "subgroup": "Arbustivas Aromáticas"}, {"category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos"}, {"category": "Ornamental y Jardín", "subgroup": "Flores de Temporada"}, {"category": "Ornamental y Jardín", "subgroup": "Frutal de Jardín"}, {"category": "Ornamental y Jardín", "subgroup": "Xerófitas y Suculentas"}]}</script>
+  <script id="seed-data" type="application/json">{"title": "Inventario de Semillas y Bulbos del Jardín (V4 · Planificador)", "subtitle": "43 referencias · Calendario mensual de siembra · Asignación por bancal y riego · Cohabitación", "illustrationB64": "", "seeds": [{"id": "SEM-01", "category": "Aromáticas y Medicinales", "subgroup": "Apiáceas / Condimento", "name": "كرافس (Apio — Apium graveolens)", "source": "Compra suelta / a granel (bote tapa azul)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.0, "sowingMonths": "Semillero/trasplante o directa (según clima)", "harvestTime": "~80–90 días a 4–5 meses; corte externo o entera", "watering": "Riego regular sin secar del todo (evita tallos fibrosos/amargos)", "cohabitYes": "Brásicas/coles, puerro/cebolla, tomate, judías, lechuga, espinaca, caléndula, manzanilla", "cohabitNo": "Otras umbelíferas: perejil, zanahoria, chirivía", "status": "Pendiente Siembra", "notes": "Recién comprado suelto; verificar si son semillas viables o restos secos de hoja/tallo.", "assignedZone": "Bancal aromáticas (Goteo Netafim PCJ 2 L/h)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-02", "category": "Aromáticas y Medicinales", "subgroup": "Apiáceas / Condimento", "name": "قزبر (Cilantro — Coriandrum sativum)", "source": "Compra suelta / a granel (tarro tapa roja)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.0, "sowingMonths": "Preferiblemente directa (raíz pivotante sensible)", "harvestTime": "Hoja: ~30–60 días; semilla madura: ~75–100+ días", "watering": "Humedad moderada y regular; semisombra ligera en calor extremo", "cohabitYes": "Tomate, espinaca, lechuga, guisantes/judías, remolacha, zanahoria, eneldo, caléndula, capuchina", "cohabitNo": "Hinojo; evitar junto a cilantro ya espigado si buscas hoja tierna", "status": "Pendiente Siembra", "notes": "Semillas esféricas/estriadas típicas; comprobar viabilidad y ausencia de tratamiento.", "assignedZone": "Bancal aromáticas (Goteo Netafim PCJ 2 L/h)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-03", "category": "Aromáticas y Medicinales", "subgroup": "Apiáceas / Condimento", "name": "معدنوس (Perejil — Petroselinum crispum)", "source": "Tarro de cristal (tapa metálica cuadros rojos/blancos)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.0, "sowingMonths": "Directa o semillero/maceta (0,5–1 cm; 14–28 días)", "harvestTime": "~60–90 días; cortar tallos exteriores dejando cogollo central", "watering": "Humedad constante hasta germinar y riego regular después; sol/semisombra", "cohabitYes": "Tomate, pimiento, espárrago, cebolla/puerro, maíz, rábano, rosas", "cohabitNo": "Otras umbelíferas (zanahoria, apio, chirivía); lechuga o menta en cercanía estrecha", "status": "Pendiente Siembra", "notes": "Semillas estriadas y restos finos en tapa; remojar 12–24 h en agua tibia acelera.", "assignedZone": "Bancal aromáticas (Goteo Netafim PCJ 2 L/h)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-04", "category": "Ornamental y Jardín", "subgroup": "Flores de Temporada", "name": "Girasol para pipas (Helianthus annuus)", "source": "Batlle · Lote 002/NE161 · Ref 097337BOLS", "packDate": "02/2023", "expiryDate": "12/2028", "grams": 2.0, "surface": 2.0, "sowingMonths": "Mar–May (directa 2–3 cm; 10–12 días a 8–15 °C)", "harvestTime": "~90–120 días (final verano / otoño: sep–oct)", "watering": "Humedad hasta emergencia y riego regular; reducir al secar capítulo", "cohabitYes": "Pepino, calabacín, melón, maíz, judías de enrame, caléndula, capuchina", "cohabitNo": "Patata; judías enanas muy pegadas si sombrea en exceso", "status": "Pendiente Siembra", "notes": "Híbrido pipa grande (2–3 cm); marco 75x15 cm (dorso) / 40x50 cm (frontal).", "assignedZone": "Bancales 5–6 (115x76 cm · Entutorado/trepadora · Goteo 2 L/h)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-05", "category": "Hortalizas", "subgroup": "Solanáceas (Tomate)", "name": "Tomate de Colgar · Selección Domingo", "source": "Batlle Bio (Semillas Ecológicas)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 2.0, "sowingMonths": "Primavera (semillero/trasplante; ciclo cálido)", "harvestTime": "Estival/otoñal (~75–100 días según variedad)", "watering": "Goteo regular al pie (2 L/h); evitar mojar follaje", "cohabitYes": "Albahaca, perejil, zanahoria, caléndula, cebollino, borraja", "cohabitNo": "Patata, col/brásicas muy próximas", "status": "Pendiente Siembra", "notes": "Registrado en el inventario del cuaderno de huerto; entutorado firme.", "assignedZone": "Bancales 3–4 (115x76 cm · Solanáceas · Goteo 2 L/h)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-06", "category": "Hortalizas", "subgroup": "Cucurbitáceas", "name": "Pepino Marketmore 70", "source": "Planeta Huerto (Semillas Ecológicas)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.5, "sowingMonths": "Primavera / inicio verano (suelo templado)", "harvestTime": "~50–70 días; cosecha frecuente de frutos tiernos", "watering": "Goteo regular; humedad uniforme sin charcos", "cohabitYes": "Judía, maíz, guisante, rábano, eneldo, caléndula", "cohabitNo": "Melón/calabacín muy apretados, patata, menta invasora", "status": "Pendiente Siembra", "notes": "Registrado en el inventario del cuaderno; tutorado vertical recomendado.", "assignedZone": "Bancales 5–6 (115x76 cm · Entutorado/trepadora · Goteo 2 L/h)", "activeMonths": [3, 4, 5, 6, 7, 8], "photoData": "", "photoName": ""}, {"id": "SEM-07", "category": "Hortalizas", "subgroup": "Solanáceas (Tomate)", "name": "Tomate Marmande Raf", "source": "Planeta Huerto (Semillas Ecológicas)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 2.0, "sowingMonths": "Primavera (semillero/trasplante)", "harvestTime": "~80–105 días; entutorar por peso de frutos", "watering": "Goteo regular al pie (2 L/h); drenaje óptimo", "cohabitYes": "Albahaca, perejil, zanahoria, caléndula, cebollino", "cohabitNo": "Col, patata, hinojo en proximidad estrecha", "status": "Pendiente Siembra", "notes": "Registrado en el inventario del cuaderno; excelente sabor en suelo fértil.", "assignedZone": "Bancales 3–4 (115x76 cm · Solanáceas · Goteo 2 L/h)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-08", "category": "Hortalizas", "subgroup": "Solanáceas (Tomate)", "name": "Tomate Tres Cantos Gigante Rosa", "source": "Planeta Huerto (Semillas Ecológicas)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 2.0, "sowingMonths": "Primavera (semillero/trasplante)", "harvestTime": "~85–110 días; frutos grandes, entutorar bien", "watering": "Goteo regular al pie (2 L/h); evitar estrés hídrico", "cohabitYes": "Albahaca, cebollino, borraja, caléndula", "cohabitNo": "Patata, brásicas densas", "status": "Pendiente Siembra", "notes": "Registrado en el inventario del cuaderno; tutorado reforzado.", "assignedZone": "Bancales 3–4 (115x76 cm · Solanáceas · Goteo 2 L/h)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-09", "category": "Aromáticas y Medicinales", "subgroup": "Culinarias de Hoja", "name": "Albahaca Genovesa Hoja Grande (Planeta Huerto)", "source": "Planeta Huerto Bio · Lote PE430122108028A · Ref 667301BOLSPH", "packDate": "07/2026", "expiryDate": "12/2031", "grams": null, "surface": 1.0, "sowingMonths": "Mar–Ago (6–8 días a 15–18 °C; 0–0,5 cm)", "harvestTime": "May–Oct (~45–60 días hojas tiernas); pinzar flores", "watering": "Riego regular sin encharcar; semisombra ligera en calor extremo", "cohabitYes": "Tomate, pimiento, berenjena, calabacín, espárrago, caléndula", "cohabitNo": "Ruda y salvia en cercanía estrecha", "status": "Pendiente Siembra", "notes": "Peso neto en blanco en sobre; marco 25x25 cm; ES-ECO-019-CT.", "assignedZone": "Bancal aromáticas (Goteo Netafim PCJ 2 L/h)", "activeMonths": [3, 4, 5, 8], "photoData": "", "photoName": ""}, {"id": "SEM-10", "category": "Aromáticas y Medicinales", "subgroup": "Medicinales y Flores", "name": "Valeriana (Valeriana officinalis)", "source": "Batlle Medicinales · Lote 657014 · Ref 657014BOLS", "packDate": "02/2023", "expiryDate": "12/2028", "grams": 0.25, "surface": 1.5, "sowingMonths": "Primavera (15–18 días a 15 °C; 0–0,3 cm)", "harvestTime": "Verano/otoño del 2.º año (rizoma); perenne", "watering": "Regular para mantener suelo fresco sin encharcar", "cohabitYes": "Tomate, pimiento, patata, zanahoria, repollo (en borde/lateral fijo)", "cohabitNo": "Plantas de suelo muy seco y pobre (lavanda, romero, tomillo)", "status": "Pendiente Siembra", "notes": "1.500 sem/g; marco ~30–40 x 40–50 cm; ES-ECO-019-CT.", "assignedZone": "Bancal pequeño (54x54 cm) / Zona contenida o rocalla", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-11", "category": "Hortalizas", "subgroup": "Cucurbitáceas / Fibra", "name": "Calabaza Luffa Planta Esponjas (Luffa aegyptiaca)", "source": "Batlle · Lote PL356/12/1382A · Ref 095001BOLS", "packDate": "07/2026", "expiryDate": "12/2031", "grams": null, "surface": 2.5, "sowingMonths": "Mar–Abr (semillero abrigado; trasplante fin mayo; >=16 °C)", "harvestTime": "~120–180 días (final verano/otoño; floración prim/otoño)", "watering": "Regular en crecimiento; reducir al madurar/secar esponja", "cohabitYes": "Maíz, judías/guisantes, girasol, rábano, lechuga, caléndula, capuchina", "cohabitNo": "Otras cucurbitáceas (pepino, calabacín, melón, calabaza); cultivos muy sombreados", "status": "Pendiente Siembra", "notes": "Peso en blanco; trepadora 5–6 m (revisar 80cm frontal); 10 sem/g.", "assignedZone": "Bancales 5–6 (115x76 cm · Entutorado/trepadora · Goteo 2 L/h)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-12", "category": "Hortalizas", "subgroup": "Hojas Verdes", "name": "Espinaca Gigante de Invierno (Spinacia oleracea)", "source": "Planeta Huerto Bio · Lote 002/RE064 · Ref 653501BOLSPH", "packDate": "11/2025", "expiryDate": "12/2030", "grams": 2.5, "surface": 1.5, "sowingMonths": "Ene–Abr y Ago–Dic (10–12 días a 8 °C; 1–2 cm)", "harvestTime": "Ene–May y Oct–Dic (~45–60 días); aclareo 10–15 cm", "watering": "Regular manteniendo humedad moderada sin encharcar", "cohabitYes": "Fresa, judías/guisantes, coliflor/brócoli/repollo, rábano, apio, lechuga, caléndula", "cohabitNo": "Remolacha y acelga (misma familia Amaranthaceae); hinojo", "status": "Pendiente Siembra", "notes": "100 sem/g; marco 40x20 cm; resistente al espigado; ES-ECO-019-CT.", "assignedZone": "Bancales 1–2 (115x76 cm · Hortalizas hoja/raíz · Goteo 2 L/h)", "activeMonths": [1, 2, 4, 8, 12], "photoData": "", "photoName": ""}, {"id": "SEM-13", "category": "Ornamental y Jardín", "subgroup": "Frutal de Jardín", "name": "Fresones Cuatro Estaciones (Fragaria sp.)", "source": "Batlle · Lote 201213.33 · Ref 0326M5/1000", "packDate": "04/2026", "expiryDate": "12/2031", "grams": 0.4, "surface": 1.5, "sowingMonths": "Abr–May (semillero, trasplante ~8 cm; 10–12 días a 10 °C)", "harvestTime": "Jun–Jul año siguiente (o ver/otoño según establecimiento)", "watering": "Regular sin mojar en exceso frutos maduros; buen drenaje", "cohabitYes": "Espinaca, lechuga, judías enanas, ajo, cebolla/puerro, borraja, caléndula, capuchina", "cohabitNo": "Brásicas/coles (repollo, brócoli, coliflor) y plantas de sombra densa", "status": "Pendiente Siembra", "notes": "2.000 sem/g; marco 10x15 cm; fruto dulce y sabroso.", "assignedZone": "Bancal 7 (115x76 cm · Perenne/borde · Goteo 2 L/h)", "activeMonths": [4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-14", "category": "Hortalizas", "subgroup": "Brásicas", "name": "Coliflor Napoletano Gennarese (Brassica oleracea)", "source": "ROCALBA ECO · Lote 313334 · Ref SHEB1885", "packDate": "ND (Anál 01/26)", "expiryDate": "ND (Val 01/30)", "grams": 1.0, "surface": 2.0, "sowingMonths": "Semillero y trasplante (4–6 hojas; no envejecer en alveolo)", "harvestTime": "210 días a cosecha (otoño/invierno según pictograma)", "watering": "Constante y regular; evitar sequía o cambios bruscos en pella", "cohabitYes": "Apio, remolacha, espinaca, lechuga, cebolla/puerro, patata, eneldo, manzanilla, menta, caléndula", "cohabitNo": "Otras brásicas (brócoli, repollo, col rizada, rábano), fresa, tomate, pimiento", "status": "Pendiente Siembra", "notes": "Pella blanca 1,6–1,8 kg; marco 80x60 cm; suelo profundo y rico.", "assignedZone": "Bancales 1–2 (115x76 cm · Hortalizas hoja/raíz · Goteo 2 L/h)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-15", "category": "Hortalizas", "subgroup": "Perennes de Huerto", "name": "Espárrago Verde Mary Washington (Asparagus officinalis)", "source": "Batlle · Lote 002/R1117 · Ref 013302BOLS", "packDate": "01/2026", "expiryDate": "12/2031", "grams": 3.5, "surface": 2.0, "sowingMonths": "Feb–May (20–25 días a 15 °C; 1,5–2,5 cm prof.)", "harvestTime": "Desde 2.º año en otoño (o 2.º–3.º año según vigor; perenne)", "watering": "Regular sin saturar suelo; drenaje fundamental", "cohabitYes": "Tomate, perejil, albahaca, lechuga, fresa, caléndula (en bancal/lateral fijo)", "cohabitNo": "Cebolla, ajo, puerro y patata", "status": "Pendiente Siembra", "notes": "40–50 sem/g; marco 25x25 cm (ajustar en asiento permanente).", "assignedZone": "Bancal 7 (115x76 cm · Perenne/borde · Goteo 2 L/h)", "activeMonths": [2, 5], "photoData": "", "photoName": ""}, {"id": "SEM-16", "category": "Hortalizas", "subgroup": "Hojas Verdes (Lechuga)", "name": "Lechuga Mantecosa 4 Estaciones (Lactuca sativa)", "source": "Planeta Huerto Bio · Lote 002/PE033 · Ref 653716BOLSPH", "packDate": "10/2025", "expiryDate": "12/2030", "grams": 1.25, "surface": 1.5, "sowingMonths": "Ene–Abr y Ago–Dic (trasplante ~8 cm; 6–8 días a 6 °C)", "harvestTime": "Ene–May y Sep–Dic (~60–80 días; ~30–45 días tras trasplante)", "watering": "Frecuente y suave sin encharcar; evitar mojar cogollo", "cohabitYes": "Zanahoria, rábano, fresa, cebolla/puerro, pepino, tomate, albahaca, cilantro, caléndula", "cohabitNo": "Perejil en cercanía inmediata, apio pegado, sombra excesiva", "status": "Pendiente Siembra", "notes": "800 sem/g; marco 40x30 cm; ref. previa 1,38 €; ES-ECO-019-CT.", "assignedZone": "Bancales 1–2 (115x76 cm · Hortalizas hoja/raíz · Goteo 2 L/h)", "activeMonths": [1, 2, 4, 8, 12], "photoData": "", "photoName": ""}, {"id": "SEM-17", "category": "Hortalizas", "subgroup": "Bulbos y Tallos", "name": "Puerro Grueso de Carentan 3 (Allium porrum)", "source": "Planeta Huerto (Semillas Ecológicas)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.5, "sowingMonths": "Otoño/invierno o primavera (según ciclo del sobre)", "harvestTime": "~90–120 días; aporcar base del tallo", "watering": "Goteo moderado; suelo suelto para aporcar", "cohabitYes": "Zanahoria, lechuga, coliflor, tomate, fresa, acelga", "cohabitNo": "Otras aliáceas (cebolla, ajo, cebollino), leguminosas (guisantes, judías)", "status": "Pendiente Siembra", "notes": "Registrado en el inventario del cuaderno de huerto.", "assignedZone": "Bancales 1–2 (115x76 cm · Hortalizas hoja/raíz · Goteo 2 L/h)", "activeMonths": [1, 2, 3, 4, 5, 9, 10, 11, 12], "photoData": "", "photoName": ""}, {"id": "SEM-18", "category": "Aromáticas y Medicinales", "subgroup": "Medicinales y Flores", "name": "Borraja (Borago officinalis)", "source": "Batlle Medicinales", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.5, "sowingMonths": "Primavera / transición (siembra directa)", "harvestTime": "~55–70 días; flores y hojas tiernas", "watering": "Moderado; tolera calor moderado", "cohabitYes": "Tomate, fresa, pepino, calabacín, lechuga, caléndula", "cohabitNo": "Especies de suelo muy seco o sombra densa", "status": "Pendiente Siembra", "notes": "Registrado en el inventario del cuaderno; atrae polinizadores.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-19", "category": "Ornamental y Jardín", "subgroup": "Flores de Temporada", "name": "Caléndula Semi Alta Doble Variada (Calendula officinalis)", "source": "BATLLE", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.5, "sowingMonths": "Primavera / otoño (siembra directa o semillero)", "harvestTime": "~45–60 días; floración prolongada", "watering": "Ligero a moderado; adaptable y rústica", "cohabitYes": "Tomate, pepino, calabacín, lechuga, coliflor, brócoli, fresa, huerto general", "cohabitNo": "Especies que exijan sequía extrema sin riego inicial", "status": "Pendiente Siembra", "notes": "Registrado en el inventario; excelente flor compañera.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5, 9, 10, 11], "photoData": "", "photoName": ""}, {"id": "SEM-20", "category": "Hortalizas", "subgroup": "Cucurbitáceas y Fruto", "name": "Melón Piel de Sapo (Cucumis melo)", "source": "Planeta Huerto (Semillas Ecológicas)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 2.5, "sowingMonths": "Primavera (abrigado / calor)", "harvestTime": "~80–110 días según variedad y calor", "watering": "Goteo calibrado; reducir ligeramente al madurar frutos", "cohabitYes": "Caléndula, borraja, cebollino, maíz/tutor", "cohabitNo": "Patata, otras cucurbitáceas muy pegadas", "status": "Pendiente Siembra", "notes": "Registrado en el inventario del cuaderno; requiere sol y espacio.", "assignedZone": "Bancales 5–6 (115x76 cm · Entutorado/trepadora · Goteo 2 L/h)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-21", "category": "Aromáticas y Medicinales", "subgroup": "Medicinales y Flores", "name": "Manzanilla Camomila (Planeta Huerto)", "source": "Planeta Huerto (Semillas Ecológicas)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.0, "sowingMonths": "Primavera / otoño suave (superficial)", "harvestTime": "~60–80 días; recolectar capítulos abiertos", "watering": "Suave al inicio y moderado después; buen drenaje", "cohabitYes": "Coliflor, brócoli, repollo, cebolla, ajo, pepino, tomate, lechuga", "cohabitNo": "Plantas encharcadas o con sombra densa", "status": "Pendiente Siembra", "notes": "Registrado en el inventario del cuaderno (1.er registro manzanilla).", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5, 9, 10, 11], "photoData": "", "photoName": ""}, {"id": "SEM-22", "category": "Aromáticas y Medicinales", "subgroup": "Culinarias y Condimentos", "name": "Cebollino Praga (Allium schoenoprasum)", "source": "ROCALBA ECO · Lote 286278-IT · Ref SHEB1869", "packDate": "ND (Anál 06-26)", "expiryDate": "ND (Val 06-29)", "grams": 0.5, "surface": 1.0, "sowingMonths": "Invierno/primavera y transición verano (0,5–1 cm)", "harvestTime": "Primavera–otoño; cortar dejando 1/3 de altura", "watering": "Regular moderado sin saturar; suelos ligeros y soleados", "cohabitYes": "Zanahoria, tomate, fresa, lechuga, pepino, caléndula", "cohabitNo": "Otras aliáceas (cebolla, ajo, puerro), leguminosas bajas pegadas", "status": "Pendiente Siembra", "notes": "Perenne ~20 cm; marco 30x50 cm; flores malvas comestibles.", "assignedZone": "Bancal aromáticas (Goteo Netafim PCJ 2 L/h)", "activeMonths": [1, 2, 3, 4, 5, 6, 7, 8, 12], "photoData": "", "photoName": ""}, {"id": "SEM-23", "category": "Hortalizas", "subgroup": "Hojas Verdes", "name": "Acelga Verde Penca Blanca 3 (Beta vulgaris)", "source": "Planeta Huerto Bio · Lote 002/AE013 · Ref 652101BOLSPH", "packDate": "03/2024", "expiryDate": "12/2029", "grams": 2.5, "surface": 1.5, "sowingMonths": "Ene–Dic (directa aclarando o trasplante 4–6 hojas; 10–12 d a 10 °C)", "harvestTime": "Ene–Dic (~50–70 días); cortar hojas exteriores", "watering": "Regular manteniendo humedad moderada sin encharcar", "cohabitYes": "Cebolla, puerro, ajo, rábano, zanahoria, lechuga, judías, caléndula", "cohabitNo": "Remolacha y espinaca (misma familia Amaranthaceae)", "status": "Pendiente Siembra", "notes": "60 sem/g; marco 50x30 cm; pencas blancas anchas y tiernas.", "assignedZone": "Bancales 1–2 (115x76 cm · Hortalizas hoja/raíz · Goteo 2 L/h)", "activeMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "photoData": "", "photoName": ""}, {"id": "SEM-24", "category": "Hortalizas", "subgroup": "Brásicas", "name": "Brócoli Verde Calabrese Natalino (Brassica oleracea)", "source": "aGreen (Calidad Batlle) · Lote 002/M1066 · Ref 000130BOLSH", "packDate": "04/2023", "expiryDate": "12/2028", "grams": null, "surface": 2.0, "sowingMonths": "May–Ago (semillero; trasplante a 12 cm; 6–10 d a 10 °C)", "harvestTime": "A partir de 5 / 6 meses (cortar pella central compacta)", "watering": "Regular manteniendo humedad uniforme sin encharcar", "cohabitYes": "Apio, lechuga, cebolla/puerro, remolacha, patata, eneldo, manzanilla, menta, caléndula", "cohabitNo": "Otras brásicas (coliflor, repollo, col rizada, rábano), fresa, tomate, pimiento", "status": "Pendiente Siembra", "notes": "Peso en blanco; 300 sem/g; marco 80x50 cm; pella globosa compacta.", "assignedZone": "Bancales 1–2 (115x76 cm · Hortalizas hoja/raíz · Goteo 2 L/h)", "activeMonths": [5, 8], "photoData": "", "photoName": ""}, {"id": "SEM-25", "category": "Aromáticas y Medicinales", "subgroup": "Menta y Hierbabuena", "name": "Menta Spicata / Hierbabuena (Mentha spicata)", "source": "BATLLE · Lote 201213.61 · Ref 097326BOLS", "packDate": "04/2026", "expiryDate": "12/2031", "grams": 0.2, "surface": 1.0, "sowingMonths": "Feb–Jun (semillero/asiento; trasplante a 10 cm; 15–18 °C)", "harvestTime": "A partir de 3 meses (primavera, verano y otoño)", "watering": "Regular sin encharcar; mejor en maceta/contenida por estolones", "cohabitYes": "Coliflor, brócoli, repollo, tomate, guisantes (contenida en maceta)", "cohabitNo": "Perejil, manzanilla y cultivos de raíz/mata baja si invade por estolones", "status": "Pendiente Siembra", "notes": "12.000 sem/g; 30 cm (dorso) / 25x15 cm (frontal); 40–50 cm alto.", "assignedZone": "Bancal pequeño (54x54 cm) / Zona contenida o rocalla", "activeMonths": [2, 6, 7, 8], "photoData": "", "photoName": ""}, {"id": "SEM-26", "category": "Aromáticas y Medicinales", "subgroup": "Medicinales y Flores", "name": "Manzanilla Camomila (Matricaria chamomilla) [2.º sobre]", "source": "BATLLE · Lote 134217.11 · Ref 097304BOLS", "packDate": "11/2025", "expiryDate": "12/2030", "grams": null, "surface": 1.0, "sowingMonths": "Primavera (directa 0–0,3 cm, aclarar ~25 cm; 15–18 °C)", "harvestTime": "Jun–Sep (~60–80 días; recoger capítulos abiertos)", "watering": "Suave al inicio y moderado después; buen drenaje", "cohabitYes": "Coliflor, brócoli, repollo, cebolla, ajo, pepino, calabacín, tomate", "cohabitNo": "Plantas con suelos encharcados o sombra densa", "status": "Pendiente Siembra", "notes": "Peso en blanco; 10.000 sem/g; marco 25x25 cm; segundo sobre.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-27", "category": "Aromáticas y Medicinales", "subgroup": "Menta y Hierbabuena", "name": "Menta Piperita (Mentha piperita) [Unidad 1]", "source": "Planeta Huerto Bio · Lote P00233/SG7082 · Ref 667303BOLSPH", "packDate": "03/2024", "expiryDate": "12/2029", "grams": 0.05, "surface": 1.0, "sowingMonths": "Ene–Dic (semillero, trasplante ~8 cm; 0–0,5 cm; 15–18 °C)", "harvestTime": "Ene–Dic; secar hojas en sitio ventilado en manojos", "watering": "Regular sin encharcar; ideal en maceta/zona contenida", "cohabitYes": "Coliflor, brócoli, repollo, tomate (en maceta o contenida)", "cohabitNo": "Perejil, manzanilla y cultivos de porte bajo/raíz si se extiende libre", "status": "Pendiente Siembra", "notes": "12.000 sem/g; marco 20x15 cm; 40–50 cm alto; ES-ECO-019-CT.", "assignedZone": "Bancal pequeño (54x54 cm) / Zona contenida o rocalla", "activeMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "photoData": "", "photoName": ""}, {"id": "SEM-28", "category": "Aromáticas y Medicinales", "subgroup": "Menta y Hierbabuena", "name": "Menta Piperita (Mentha piperita) [Unidad 2 duplicada]", "source": "Planeta Huerto Bio · Lote P00233/SG7082 · Ref 667303BOLSPH", "packDate": "03/2024", "expiryDate": "12/2029", "grams": 0.05, "surface": 1.0, "sowingMonths": "Ene–Dic (semillero, trasplante ~8 cm; 0–0,5 cm; 15–18 °C)", "harvestTime": "Ene–Dic; multiplicar por esqueje/división para fidelidad", "watering": "Regular sin encharcar; ideal en maceta/zona contenida", "cohabitYes": "Coliflor, brócoli, repollo, tomate (en maceta o contenida)", "cohabitNo": "Perejil, manzanilla y cultivos de porte bajo/raíz si se extiende libre", "status": "Pendiente Siembra", "notes": "Segundo sobre idéntico de Menta Piperita; 12.000 sem/g.", "assignedZone": "Bancal pequeño (54x54 cm) / Zona contenida o rocalla", "activeMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "photoData": "", "photoName": ""}, {"id": "SEM-29", "category": "Ornamental y Jardín", "subgroup": "Arbustivas Aromáticas", "name": "Lavanda Officinalis (Lavandula officinalis)", "source": "BATLLE · Lote PL2302105072A · Ref 097303BOLS", "packDate": "11/2025", "expiryDate": "12/2030", "grams": null, "surface": 2.0, "sowingMonths": "Abr–May (asiento en líneas 40 cm, aclarar 30 cm; 15–18 °C)", "harvestTime": "A partir de verano (cosecha verano/otoño)", "watering": "Moderado y espaciado una vez establecida; drenaje excelente", "cohabitYes": "Romero, salvia, tomillo, orégano, caléndula, polinizadores en sol", "cohabitNo": "Plantas de suelos húmedos/encharcados (apio, lechuga) o sombra densa", "status": "Pendiente Siembra", "notes": "Peso en blanco; 1.000 sem/g; marco 100x100 cm frontal; perfume/cocina.", "assignedZone": "Bancal pequeño (54x54 cm) / Zona contenida o rocalla", "activeMonths": [4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-30", "category": "Aromáticas y Medicinales", "subgroup": "Culinarias de Hoja", "name": "Albahaca / Manjericão Genovesa Hoja Grande (BATLLE BiO)", "source": "BATLLE BiO · Lote PL430122105028A · Ref 667301BOLSBB", "packDate": "04/2026", "expiryDate": "12/2031", "grams": null, "surface": 1.0, "sowingMonths": "Mar–May (directa o semillero; 6–8 días a 15–18 °C)", "harvestTime": "A partir de 5 meses (cosecha ver/otoño; pinzar flores)", "watering": "Regular manteniendo humedad moderada sin encharcar", "cohabitYes": "Tomate, pimiento, berenjena, calabacín, pepino, lechuga, espárrago, caléndula", "cohabitNo": "Ruda y cultivos con riego/sombra muy opuestos", "status": "Pendiente Siembra", "notes": "Peso no legible; 600 sem/g; 50x10 cm dorso / 25x25 cm frontal.", "assignedZone": "Bancal aromáticas (Goteo Netafim PCJ 2 L/h)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-31", "category": "Aromáticas y Medicinales", "subgroup": "Culinarias y Condimentos", "name": "Anís Verde Común (Pimpinella anisum L.)", "source": "La Semiorto Sementi / PHYTO SOUSS · Lote Z9E50 · Ref 651", "packDate": "21/22 (campaña)", "expiryDate": "6/2024 (VENCIDA)", "grams": 3.0, "surface": 1.0, "sowingMonths": "Mar–Abr (evitar heladas tardías; ~30 días germinación)", "harvestTime": "Floración inicio verano; semillas fin verano/inicio otoño (~90–120 d)", "watering": "Moderado; suelo ligero y bien drenado sin encharcar", "cohabitYes": "Cilantro, eneldo, alcaravea, hortalizas de sol y buen drenaje", "cohabitNo": "Suelos pesados/encharcados o plantas de sombra intensa", "status": "Revisar Germinación", "notes": "ALERTA CADUCIDAD 6/2024: hacer prueba de germinación antes de sembrar.", "assignedZone": "Bancal aromáticas (Goteo Netafim PCJ 2 L/h)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-32", "category": "Ornamental y Jardín", "subgroup": "Xerófitas y Suculentas", "name": "Cactus Variados / Cacto e plantas gordas", "source": "Auchan (Alcampo) · Lote 366489 · Ref 091201BOLSAU", "packDate": "07/2022", "expiryDate": "12/2027", "grams": 0.4, "surface": 1.5, "sowingMonths": "Todo el año (dorso) / Prim–Ver–Oto (frontal); 21 °C", "harvestTime": "Floración después del 3.er año; altura 15–20 cm", "watering": "Muy bajo / espaciado tras enraizar; sustrato muy drenante", "cohabitYes": "Otros cactus, plantas crasas y suculentas en rocalla o maceta", "cohabitNo": "Hortalizas de huerto, césped o suelos húmedos/encharcados", "status": "Pendiente Siembra", "notes": "1.800 sem/g; semillero templado/húmedo/poca luz inicial.", "assignedZone": "Bancal pequeño (54x54 cm) / Zona contenida o rocalla", "activeMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "photoData": "", "photoName": ""}, {"id": "SEM-33", "category": "Aromáticas y Medicinales", "subgroup": "Culinarias y Condimentos", "name": "Eneldo Mammoth (Anethum graveolens L.)", "source": "NOJAUS SĖKLOS · Lote 22046 · Ref 1710", "packDate": "ND", "expiryDate": "2026.12 (PRÓXIMA)", "grams": 3.0, "surface": 1.5, "sowingMonths": "IV–VI–VIII–IX (II en 1–2 cm); 0,5 cm y 1–2 cm prof.", "harvestTime": "Cosecha IV–IX (~40–55 d hoja; ~70–90+ d umbelas)", "watering": "Regular con humedad moderada sin encharcar; sol/semisombra", "cohabitYes": "Pepino, coliflor, brócoli, repollo, cebolla, lechuga, maíz", "cohabitNo": "Zanahoria, hinojo (posible cruce/interferencia), tomate/pimiento adulto", "status": "Caducidad Próxima", "notes": "Best before 12/2026; altura 90–120 cm; ideal conservas/pepinos.", "assignedZone": "Bancal aromáticas (Goteo Netafim PCJ 2 L/h)", "activeMonths": [2, 4, 6, 8, 9], "photoData": "", "photoName": ""}, {"id": "SEM-34", "category": "Hortalizas", "subgroup": "Hojas Verdes", "name": "Acelga Roja / Rhubarb Chard (Beta vulgaris L.)", "source": "SEMILLAS BATLLE S.A. · Lote 002/PID00", "packDate": "02/2026", "expiryDate": "12/2031", "grams": null, "surface": 1.5, "sowingMonths": "Todo el año (directa aclarando 50x30 cm; 10–12 d a 10 °C)", "harvestTime": "A partir de 3/4 meses (todo el año); hojas exteriores", "watering": "Regular manteniendo humedad moderada sin encharcar", "cohabitYes": "Cebolla, puerro, ajo, rábano, zanahoria, lechuga, judías, caléndula", "cohabitNo": "Remolacha y espinaca (misma familia Amaranthaceae)", "status": "Pendiente Siembra", "notes": "Peso en blanco; 60 sem/g; hojas verdes y pencas rojo intenso.", "assignedZone": "Bancales 1–2 (115x76 cm · Hortalizas hoja/raíz · Goteo 2 L/h)", "activeMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "photoData": "", "photoName": ""}, {"id": "SEM-35", "category": "Hortalizas", "subgroup": "Bulbos y Tallos", "name": "Cardon Plein Blanc Interme (Cynara cardunculus)", "source": "AMOUD BLADI · Lote 441101/19", "packDate": "12/2025", "expiryDate": "12/2029", "grams": 5.0, "surface": 2.0, "sowingMonths": "Calendario frontal (primavera–verano temprano; 1–2 cm)", "harvestTime": "Calendario frontal (otoño–invierno; ~3–5 meses)", "watering": "Regular sin encharcar; blanqueo de pencas antes de cosecha", "cohabitYes": "Legumbres bajas (judía enana/guisante inicial), lechuga, aromáticas/flores", "cohabitNo": "Alcachofa y otros cardos en cercanía estrecha; cultivos sombreados", "status": "Pendiente Siembra", "notes": "5 g; sin tratamiento; separación recomendada ~80–100 cm.", "assignedZone": "Bancales 1–2 (115x76 cm · Hortalizas hoja/raíz · Goteo 2 L/h)", "activeMonths": [3, 4, 5, 6, 7, 8], "photoData": "", "photoName": ""}, {"id": "SEM-36", "category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos", "name": "Acidanthera Murielae / Gladiolus callianthus (10 cormos)", "source": "BUDGET garden (florex.nl) · Cód M140813040325", "packDate": "ND", "expiryDate": "ND (difuminado)", "grams": null, "surface": 1.0, "sowingMonths": "Primavera (8–10 cm prof., 10–15 cm separación); 70 cm alto", "harvestTime": "Floración VII–X; extraer cormos si hay heladas invernales", "watering": "Regular moderado sin encharcar; drenaje bueno", "cohabitYes": "Ornamentales, vivaces y flores de sol o semisombra luminosa", "cohabitNo": "Plantas con encharcamientos constantes o suelos muy húmedos", "status": "Pendiente Siembra", "notes": "10 cormos; gladiolo aromático; confirmar código/caducidad en bolsa.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5, 9, 10, 11], "photoData": "", "photoName": ""}, {"id": "SEM-37", "category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos", "name": "Gladiolus Grandiflora Purple (5 cormos)", "source": "BUDGET garden (florex.nl) · Plant Passport NL-134005824", "packDate": "ND", "expiryDate": "ND (difuminado)", "grams": null, "surface": 1.0, "sowingMonths": "Primavera (8–12 cm prof., 10–15 cm separación); 80–100 cm alto", "harvestTime": "Floración VII–IX; entutorar si hay viento", "watering": "Regular moderado sin encharcar; drenaje óptimo", "cohabitYes": "Ornamentales y flores de pleno sol y buen drenaje", "cohabitNo": "Plantas de suelos muy húmedos o encharcados", "status": "Pendiente Siembra", "notes": "5 cormos; confirmar lote/fecha en bolsa superior física.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5, 9, 10, 11], "photoData": "", "photoName": ""}, {"id": "SEM-38", "category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos", "name": "Lilium Asiatic White (1 bulbo)", "source": "BUDGET garden (florex.nl) · Plant Passport NL-134005824", "packDate": "ND", "expiryDate": "ND (difuminado)", "grams": null, "surface": 1.0, "sowingMonths": "Primavera o clima suave (10–15 cm prof.); 70 cm alto", "harvestTime": "Floración VI–VIII; cortar tallo sin quitar todas las hojas", "watering": "Regular sin encharcar; base fresca y buen drenaje", "cohabitYes": "Ornamentales y vivaces de sol o semisombra luminosa", "cohabitNo": "Suelos pesados/encharcados; precaución si hay gatos (toxicidad Lilium)", "status": "Pendiente Siembra", "notes": "1 bulbo; confirmar lote/fecha en bolsa superior física.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-39", "category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos", "name": "Dalia (Dahlia spp. — envase floral rosa/asalmonado)", "source": "Florex BV (sustainablesuppliers.nl · Grootebroek)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.5, "sowingMonths": "Primavera tras heladas (10–15 cm prof.; 40–80+ cm sep.)", "harvestTime": "Mediadios/finales de verano a otoño; retirar flores marchitas", "watering": "Moderado y regular sin encharcar; pleno sol", "cohabitYes": "Ornamentales y flores de sol directo y buen drenaje", "cohabitNo": "Suelos encharcados o riegos muy pesados antes de brotar", "status": "Revisar Foto", "notes": "Anverso borroso/recortado en foto previa; conviene confirmar variedad/cantidad.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5, 9, 10, 11], "photoData": "", "photoName": ""}, {"id": "SEM-40", "category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos", "name": "Dalia doble — Ref. BG-118 (Dahlia spp.)", "source": "sustainablesuppliers.nl (PEFC) · Ref BG-118 · EAN 8713339340007", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.5, "sowingMonths": "Primavera tras heladas (pictograma 30 cm / 10 cm)", "harvestTime": "Verano–otoño; extraer/proteger tubérculo si hay heladas", "watering": "Moderado sin encharcar; pleno sol y buen drenaje", "cohabitYes": "Ornamentales y flores de pleno sol y buen drenaje", "cohabitNo": "Suelos encharcados o excesos de humedad invernal", "status": "Pendiente Siembra", "notes": "Reverso con bolsa; lote y cantidad parcialmente tapados por plástico.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-41", "category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos", "name": "Asiatic Lily — Ref. BG-346 (Lilium spp.)", "source": "sustainablesuppliers.nl (PEFC) · Ref BG-346 · EAN 8713339340007", "packDate": "ND (12/24?)", "expiryDate": "ND", "grams": null, "surface": 1.0, "sowingMonths": "Primavera o clima suave (pictograma 20–30 cm)", "harvestTime": "Verano; precaucion si hay gatos (toxicidad Lilium)", "watering": "Moderado sin encharcar; sol o semisombra luminosa", "cohabitYes": "Ornamentales y vivaces de buen drenaje", "cohabitNo": "Suelos encharcados o mal drenados", "status": "Pendiente Siembra", "notes": "Reverso con bolsa; cifra 12/24 o similar en esquina superior derecha poco nítida.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-42", "category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos", "name": "Envase no identificado por desenfoque (media-413C21F0)", "source": "Cabecera roja (PEFC / sustainablesuppliers.nl)", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.0, "sowingMonths": "ND (pendiente de foto nítida)", "harvestTime": "ND (pendiente de foto nítida)", "watering": "Según especie del envase una vez identificado", "cohabitYes": "Según especie del envase una vez identificado", "cohabitNo": "Según especie del envase una vez identificado", "status": "Revisar Foto", "notes": "Foto de reverso desenfocada; subir toma enfocada para identificar.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}, {"id": "SEM-43", "category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos", "name": "Gladiolo / Gladiolus — Ref. BG-502 (Gladiolus spp.)", "source": "sustainablesuppliers.nl (PEFC) · Ref BG-502 · EAN 8713339340007", "packDate": "ND", "expiryDate": "ND", "grams": null, "surface": 1.0, "sowingMonths": "Primavera en zona soleada y drenada (pictograma 12 cm)", "harvestTime": "Verano; extraer/conservar cormos si hay heladas", "watering": "Moderado sin encharcar; buen drenaje", "cohabitYes": "Ornamentales y flores de pleno sol", "cohabitNo": "Suelos encharcados o muy húmedos", "status": "Pendiente Siembra", "notes": "Reverso con bolsa 100 % reciclada; lote y cantidad tapados por plástico.", "assignedZone": "Parterre / Bordura ornamental (drenaje sin encharcar)", "activeMonths": [3, 4, 5], "photoData": "", "photoName": ""}], "riego": [{"scope": "Césped", "element": "Pradera japonesa", "spec": "500 g", "zone": "Zonas de césped (Sector A en L / Sector B)", "notes": "Requiere preparación exhaustiva del terreno, aireado y nivelado."}, {"scope": "Césped", "element": "Dichondra repens", "spec": "200 g", "zone": "Zona de dichondra", "notes": "Sin riego asignado en la configuración actual."}, {"scope": "Césped", "element": "Mezcla para zonas sombreadas", "spec": "1 kg", "zone": "Áreas con sombra del jardín", "notes": "Adaptada a menor radiación solar directa."}, {"scope": "Bancales y Huerto", "element": "Bancales grandes", "spec": "7 unidades (115 x 76 cm)", "zone": "Zona de huerto", "notes": "Red de goteo autocompensante integrada."}, {"scope": "Bancales y Huerto", "element": "Bancal pequeño", "spec": "1 unidad (54 x 54 cm)", "zone": "Zona de huerto / complemento", "notes": "Integrado en la planificación de cultivos."}, {"scope": "Riego", "element": "Programador", "spec": "Rain Bird ESP-TM2 (4 estaciones)", "zone": "Control general de riego", "notes": "Automatización por sectores/estaciones."}, {"scope": "Riego", "element": "Goteros autocompensantes", "spec": "Netafim PCJ (2 L/h)", "zone": "Huerto y hierbas aromáticas", "notes": "Caudal constante para hortalizas y aromáticas."}, {"scope": "Riego", "element": "Difusores", "spec": "Rain Bird UNI-Spray", "zone": "Zonas de césped", "notes": "Cobertura por aspersión en áreas de césped."}, {"scope": "Sustrato y Suelo", "element": "Perlita y fibra de coco", "spec": "Reparto optimizado en todo el jardín", "zone": "Suelo arcilloso del jardín", "notes": "Mejora aireación y drenaje en suelo arcilloso."}], "subgroups": [{"category": "Aromáticas y Medicinales", "subgroup": "Apiáceas / Condimento"}, {"category": "Aromáticas y Medicinales", "subgroup": "Culinarias de Hoja"}, {"category": "Aromáticas y Medicinales", "subgroup": "Culinarias y Condimentos"}, {"category": "Aromáticas y Medicinales", "subgroup": "Medicinales y Flores"}, {"category": "Aromáticas y Medicinales", "subgroup": "Menta y Hierbabuena"}, {"category": "Hortalizas", "subgroup": "Brásicas"}, {"category": "Hortalizas", "subgroup": "Bulbos y Tallos"}, {"category": "Hortalizas", "subgroup": "Cucurbitáceas"}, {"category": "Hortalizas", "subgroup": "Cucurbitáceas / Fibra"}, {"category": "Hortalizas", "subgroup": "Cucurbitáceas y Fruto"}, {"category": "Hortalizas", "subgroup": "Hojas Verdes"}, {"category": "Hortalizas", "subgroup": "Hojas Verdes (Lechuga)"}, {"category": "Hortalizas", "subgroup": "Perennes de Huerto"}, {"category": "Hortalizas", "subgroup": "Solanáceas (Tomate)"}, {"category": "Ornamental y Jardín", "subgroup": "Arbustivas Aromáticas"}, {"category": "Ornamental y Jardín", "subgroup": "Bulbos y Cormos"}, {"category": "Ornamental y Jardín", "subgroup": "Flores de Temporada"}, {"category": "Ornamental y Jardín", "subgroup": "Frutal de Jardín"}, {"category": "Ornamental y Jardín", "subgroup": "Xerófitas y Suculentas"}]}</script>
 
   <script>
     const INITIAL_DATA = JSON.parse(document.getElementById("seed-data").textContent);
-    const STORAGE_KEY = "jardin_semillas_v4_planner_v2";
+    const STORAGE_KEY = "jardin_planificador_general_v1";
     const MONTH_NAMES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+    const DEFAULT_EXTRA = {
+      logs: [
+        { id: "LOG-1", seedId: "SEM-31", date: "2026-11-30", action: "Germinación observada", notes: "Lote con caducidad 6/2024: programar prueba previa en servilleta/semillero." }
+      ],
+      substrateNotes: "Sustrato adaptado al suelo del jardín y a los 7 bancales (115x76 cm) + 1 bancal (54x54 cm). Ajustaremos proporciones exactas en esta pestaña.",
+      greenhouseNotes: "Control de abrigo para semilleros tempranos, ventilación y protección de bulbos/rizomas frente a exceso de agua.",
+      tasks: [
+        { id: "TSK-1", text: "Subir foto nítida de los sobres pendientes de revisión visual (SEM-39, SEM-42)", done: false },
+        { id: "TSK-2", text: "Hacer prueba de germinación del Anís Verde (SEM-31)", done: false },
+        { id: "TSK-3", text: "Revisar y completar las 7 pestañas adicionales del planificador", done: false }
+      ]
+    };
 
     let state = loadState();
     let selectedMonth = new Date().getMonth() + 1;
+    let draftPhotoData = "";
+    let draftPhotoName = "";
 
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed.seeds) && parsed.seeds.length > 0) return parsed;
+          if (Array.isArray(parsed.seeds) && parsed.seeds.length > 0) {
+            parsed.logs = Array.isArray(parsed.logs) ? parsed.logs : [...DEFAULT_EXTRA.logs];
+            parsed.substrateNotes = typeof parsed.substrateNotes === "string" ? parsed.substrateNotes : DEFAULT_EXTRA.substrateNotes;
+            parsed.greenhouseNotes = typeof parsed.greenhouseNotes === "string" ? parsed.greenhouseNotes : DEFAULT_EXTRA.greenhouseNotes;
+            parsed.tasks = Array.isArray(parsed.tasks) ? parsed.tasks : [...DEFAULT_EXTRA.tasks];
+            return parsed;
+          }
         }
       } catch (e) {}
-      return JSON.parse(JSON.stringify(INITIAL_DATA));
+      return Object.assign(JSON.parse(JSON.stringify(INITIAL_DATA)), JSON.parse(JSON.stringify(DEFAULT_EXTRA)));
     }
 
     function saveState() {
@@ -813,6 +1142,11 @@
       zoneSel.innerHTML = '<option value="">Todos los bancales / zonas</option>' +
         zones.map(zn => `<option value="${escapeHtml(zn)}">${escapeHtml(zn)}</option>`).join("");
       zoneSel.value = curZone;
+
+      const logSel = document.getElementById("log-seed-select");
+      const curLogSeed = logSel.value;
+      logSel.innerHTML = state.seeds.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.id)} · ${escapeHtml(s.name)}</option>`).join("");
+      if (curLogSeed) logSel.value = curLogSeed;
     }
 
     function getFilteredSeeds() {
@@ -831,7 +1165,7 @@
           const hay = [
             s.id, s.category, s.subgroup, s.name, s.source, s.assignedZone,
             s.packDate, s.expiryDate, s.sowingMonths, s.harvestTime,
-            s.watering, s.cohabitYes, s.cohabitNo, s.status, s.notes
+            s.watering, s.cohabitYes, s.cohabitNo, s.status, s.notes, s.photoName
           ].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
@@ -849,13 +1183,20 @@
 
       if (filtered.length === 0) {
         cardsEl.innerHTML = `<div class="card" style="grid-column:1/-1;">No hay referencias que coincidan con los filtros seleccionados.</div>`;
-        tableBodyEl.innerHTML = `<tr><td colspan="13">Sin resultados</td></tr>`;
+        tableBodyEl.innerHTML = `<tr><td colspan="14">Sin resultados</td></tr>`;
         return;
       }
 
       cardsEl.innerHTML = filtered.map(s => {
         const gramsText = (s.grams === null || s.grams === undefined || Number.isNaN(s.grams)) ? "ND" : `${s.grams} g`;
         const surfText = (s.surface === null || s.surface === undefined || Number.isNaN(s.surface)) ? "ND" : `${s.surface} m²`;
+        const photoHtml = s.photoData
+          ? `<div class="seed-photo-thumb">
+               <img src="${s.photoData}" alt="Foto de sobre: ${escapeHtml(s.name)}" />
+               <div class="seed-photo-caption">Sobre: ${escapeHtml(s.photoName || "Foto adjunta")}</div>
+             </div>`
+          : "";
+
         return `
           <article class="seed-card">
             <div>
@@ -868,6 +1209,7 @@
               </div>
               <h3 class="seed-title">${escapeHtml(s.name)}</h3>
               <div class="seed-source">${escapeHtml(s.source)}</div>
+              ${photoHtml}
               <div class="zone-pill">Bancal / Zona: ${escapeHtml(s.assignedZone || "Sin asignar")}</div>
 
               <div class="seed-meta-pills">
@@ -890,8 +1232,8 @@
 
               ${s.notes ? `<div style="margin-top:8px; font-size:0.79rem; color:var(--muted);"><strong>Nota:</strong> ${escapeHtml(s.notes)}</div>` : ""}
             </div>
-            <div style="display:flex; justify-content:flex-end; padding-top:6px; border-top:1px solid #eef2f0;">
-              <button class="btn-sm" type="button" onclick="openEditModal('${escapeHtml(s.id)}')">Editar ficha</button>
+            <div style="display:flex; justify-content:flex-end; gap:6px; padding-top:6px; border-top:1px solid #eef2f0;">
+              <button class="btn-sm" type="button" onclick="openEditModal('${escapeHtml(s.id)}')">Editar / Subir foto</button>
             </div>
           </article>
         `;
@@ -914,6 +1256,7 @@
             <td>${escapeHtml(s.cohabitYes)}</td>
             <td>${escapeHtml(s.cohabitNo)}</td>
             <td><span class="badge ${getStatusBadgeClass(s.status)}">${escapeHtml(s.status)}</span></td>
+            <td>${s.photoData ? `<img src="${s.photoData}" alt="Sobre" style="width:46px; height:46px; object-fit:cover; border-radius:6px; border:1px solid var(--border);" />` : "—"}</td>
             <td><button class="btn-sm" type="button" onclick="openEditModal('${escapeHtml(s.id)}')">Editar</button></td>
           </tr>
         `;
@@ -997,6 +1340,7 @@
       const orn = state.seeds.filter(s => s.category === "Ornamental y Jardín").length;
       const totalGrams = state.seeds.reduce((acc, s) => acc + (typeof s.grams === "number" && !Number.isNaN(s.grams) ? s.grams : 0), 0);
       const totalSurf = state.seeds.reduce((acc, s) => acc + (typeof s.surface === "number" && !Number.isNaN(s.surface) ? s.surface : 0), 0);
+      const photoCount = state.seeds.filter(s => Boolean(s.photoData)).length;
 
       document.getElementById("kpi-container").innerHTML = `
         <div class="kpi-card">
@@ -1020,6 +1364,9 @@
           <div class="kpi-sub">${total ? ((orn/total)*100).toFixed(1) : 0}% del inventario</div>
         </div>
       `;
+
+      document.getElementById("photos-counter-note").innerHTML =
+        `<strong>Fotos adjuntas en fichas:</strong> ${photoCount} de ${total} referencias con foto subida.`;
 
       const alerts = [];
       state.seeds.forEach(s => {
@@ -1067,10 +1414,6 @@
           <td>${sumAlerts}</td>
         </tr>
       `;
-
-      if (INITIAL_DATA.illustrationB64) {
-        document.getElementById("packet-img").src = "data:image/png;base64," + INITIAL_DATA.illustrationB64;
-      }
     }
 
     function renderRiegoAndSubgroups() {
@@ -1112,6 +1455,156 @@
       `;
     }
 
+    function renderExtraTabs() {
+      // Bitácora
+      const logsBody = document.getElementById("logs-table-body");
+      if (!state.logs.length) {
+        logsBody.innerHTML = `<tr><td colspan="5">Todavía no hay registros en la bitácora.</td></tr>`;
+      } else {
+        logsBody.innerHTML = state.logs.map(lg => {
+          const seedObj = state.seeds.find(x => x.id === lg.seedId);
+          const seedLabel = seedObj ? `${seedObj.id} · ${seedObj.name}` : lg.seedId;
+          return `
+            <tr>
+              <td>${escapeHtml(lg.date || "—")}</td>
+              <td><strong>${escapeHtml(seedLabel)}</strong></td>
+              <td>${escapeHtml(lg.action)}</td>
+              <td>${escapeHtml(lg.notes || "")}</td>
+              <td><button class="btn-sm" type="button" onclick="deleteLog('${escapeHtml(lg.id)}')">Borrar</button></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // Semilleros y germinación
+      const germSeeds = state.seeds.filter(s =>
+        String(s.sowingMonths).toLowerCase().includes("semillero") ||
+        s.status === "Revisar Germinación" ||
+        s.status === "Caducidad Próxima" ||
+        s.status === "Revisar Foto"
+      );
+      document.getElementById("germination-table-body").innerHTML = germSeeds.map(s => `
+        <tr>
+          <td><strong>${escapeHtml(s.id)}</strong></td>
+          <td>${escapeHtml(s.name)}</td>
+          <td><span class="badge ${getStatusBadgeClass(s.status)}">${escapeHtml(s.status)}</span></td>
+          <td>${escapeHtml(s.expiryDate)}</td>
+          <td>${escapeHtml(s.sowingMonths)}</td>
+          <td>${escapeHtml(s.notes)}</td>
+        </tr>
+      `).join("");
+
+      // Sustratos
+      document.getElementById("substrate-notes-input").value = state.substrateNotes || "";
+      document.getElementById("substrate-components-list").innerHTML = state.riego
+        .filter(r => r.scope === "Sustrato y Suelo" || r.scope === "Bancales y Huerto")
+        .map(r => `<li><strong>${escapeHtml(r.element)}</strong> (${escapeHtml(r.spec)}) — ${escapeHtml(r.notes)}</li>`)
+        .join("");
+
+      // Sanidad y polinizadores
+      const benefSeeds = state.seeds.filter(s =>
+        /caléndula|borraja|manzanilla|lavanda|albahaca|eneldo|cilantro|girasol/i.test(s.name + " " + s.cohabitYes + " " + s.notes)
+      );
+      document.getElementById("beneficials-grid").innerHTML = benefSeeds.map(s => `
+        <article class="seed-card">
+          <div>
+            <div class="seed-top">
+              <span class="seed-id">${escapeHtml(s.id)} · ${escapeHtml(s.subgroup)}</span>
+              <span class="badge badge-ok">Acompañante / Útil</span>
+            </div>
+            <h3 class="seed-title">${escapeHtml(s.name)}</h3>
+            <div class="zone-pill">Zona: ${escapeHtml(s.assignedZone || "Sin asignar")}</div>
+            <div class="seed-details" style="margin-top:8px;">
+              <div><strong>Favorece junto a:</strong> ${escapeHtml(s.cohabitYes)}</div>
+              <div><strong>Evitar junto a:</strong> ${escapeHtml(s.cohabitNo)}</div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      // Poda y mantenimiento
+      const pruneSeeds = state.seeds.filter(s =>
+        s.category === "Aromáticas y Medicinales" ||
+        /perenne|frutal|arbustiva/i.test(s.subgroup + " " + s.harvestTime)
+      );
+      document.getElementById("pruning-table-body").innerHTML = pruneSeeds.map(s => `
+        <tr>
+          <td><strong>${escapeHtml(s.id)}</strong></td>
+          <td><strong>${escapeHtml(s.name)}</strong></td>
+          <td>${escapeHtml(s.subgroup)}</td>
+          <td>${escapeHtml(s.harvestTime)}</td>
+          <td>${escapeHtml(s.watering)}</td>
+          <td>${escapeHtml(s.assignedZone || "")}</td>
+        </tr>
+      `).join("");
+
+      // Invernadero y protección
+      document.getElementById("greenhouse-notes-input").value = state.greenhouseNotes || "";
+      const bulbSeeds = state.seeds.filter(s =>
+        s.subgroup === "Bulbos y Cormos" || /abrigado|trasplante|luffa|melón/i.test(s.sowingMonths + " " + s.notes)
+      );
+      document.getElementById("bulbs-protection-list").innerHTML = bulbSeeds.map(s => `
+        <li><strong>${escapeHtml(s.id)} · ${escapeHtml(s.name)}</strong> — ${escapeHtml(s.sowingMonths)} | <em>${escapeHtml(s.harvestTime)}</em></li>
+      `).join("");
+
+      // Tareas y compras
+      const tasksEl = document.getElementById("tasks-checklist");
+      tasksEl.innerHTML = state.tasks.map(t => `
+        <div class="check-item">
+          <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask('${escapeHtml(t.id)}')" />
+          <div style="flex:1; font-size:0.86rem; ${t.done ? "text-decoration:line-through; color:var(--muted);" : ""}">
+            ${escapeHtml(t.text)}
+          </div>
+          <button class="btn-sm" type="button" onclick="deleteTask('${escapeHtml(t.id)}')">×</button>
+        </div>
+      `).join("");
+    }
+
+    function updatePhotoPreviewUI() {
+      const wrap = document.getElementById("photo-preview-wrap");
+      const img = document.getElementById("edit-photo-preview");
+      const lbl = document.getElementById("edit-photo-name");
+      if (draftPhotoData) {
+        img.src = draftPhotoData;
+        lbl.textContent = draftPhotoName || "Foto del sobre cargada";
+        wrap.classList.add("visible");
+      } else {
+        img.src = "";
+        lbl.textContent = "";
+        wrap.classList.remove("visible");
+      }
+    }
+
+    function compressImageFile(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 960;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+          callback(dataUrl);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
     function openEditModal(id) {
       const s = state.seeds.find(x => x.id === id);
       if (!s) return;
@@ -1129,12 +1622,35 @@
       document.getElementById("edit-yes").value = s.cohabitYes || "";
       document.getElementById("edit-no").value = s.cohabitNo || "";
       document.getElementById("edit-notes").value = s.notes || "";
+      document.getElementById("edit-photo-file").value = "";
+
+      draftPhotoData = s.photoData || "";
+      draftPhotoName = s.photoName || "";
+      updatePhotoPreviewUI();
+
       document.getElementById("edit-modal").classList.add("open");
     }
 
     function closeEditModal() {
       document.getElementById("edit-modal").classList.remove("open");
     }
+
+    document.getElementById("edit-photo-file").addEventListener("change", function(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      draftPhotoName = file.name;
+      compressImageFile(file, function(compressedDataUrl) {
+        draftPhotoData = compressedDataUrl;
+        updatePhotoPreviewUI();
+      });
+    });
+
+    document.getElementById("btn-remove-photo").addEventListener("click", function() {
+      draftPhotoData = "";
+      draftPhotoName = "";
+      document.getElementById("edit-photo-file").value = "";
+      updatePhotoPreviewUI();
+    });
 
     document.getElementById("edit-form").addEventListener("submit", function(e) {
       e.preventDefault();
@@ -1157,6 +1673,8 @@
       state.seeds[idx].cohabitYes = document.getElementById("edit-yes").value.trim();
       state.seeds[idx].cohabitNo = document.getElementById("edit-no").value.trim();
       state.seeds[idx].notes = document.getElementById("edit-notes").value.trim();
+      state.seeds[idx].photoData = draftPhotoData || "";
+      state.seeds[idx].photoName = draftPhotoData ? (draftPhotoName || "foto_sobre.jpg") : "";
 
       saveState();
       closeEditModal();
@@ -1169,12 +1687,23 @@
       if (e.target === this) closeEditModal();
     });
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
+    // Cambio de pestañas principales
+    document.querySelectorAll(".main-tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".main-tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".main-panel").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
-        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+        document.getElementById("mainpanel-" + btn.dataset.maintab).classList.add("active");
+      });
+    });
+
+    // Cambio de subpestañas (1 a 6) dentro de Semillas
+    document.querySelectorAll(".subtab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".subtab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".subtab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("subpanel-" + btn.dataset.subtab).classList.add("active");
       });
     });
 
@@ -1206,12 +1735,70 @@
       renderInventory();
     });
 
+    document.getElementById("btn-add-log").addEventListener("click", () => {
+      const seedId = document.getElementById("log-seed-select").value;
+      const date = document.getElementById("log-date").value;
+      const action = document.getElementById("log-action").value;
+      const notes = document.getElementById("log-notes").value.trim();
+      state.logs.unshift({
+        id: "LOG-" + Date.now(),
+        seedId,
+        date: date || new Date().toISOString().slice(0, 10),
+        action,
+        notes
+      });
+      document.getElementById("log-notes").value = "";
+      saveState();
+      renderExtraTabs();
+    });
+
+    function deleteLog(id) {
+      state.logs = state.logs.filter(x => x.id !== id);
+      saveState();
+      renderExtraTabs();
+    }
+
+    document.getElementById("btn-save-substrate").addEventListener("click", () => {
+      state.substrateNotes = document.getElementById("substrate-notes-input").value;
+      saveState();
+    });
+
+    document.getElementById("btn-save-greenhouse").addEventListener("click", () => {
+      state.greenhouseNotes = document.getElementById("greenhouse-notes-input").value;
+      saveState();
+    });
+
+    document.getElementById("btn-add-task").addEventListener("click", () => {
+      const inp = document.getElementById("new-task-input");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      state.tasks.unshift({ id: "TSK-" + Date.now(), text: txt, done: false });
+      inp.value = "";
+      saveState();
+      renderExtraTabs();
+    });
+
+    function toggleTask(id) {
+      const item = state.tasks.find(t => t.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderExtraTabs();
+      }
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(t => t.id !== id);
+      saveState();
+      renderExtraTabs();
+    }
+
     document.getElementById("btn-export-json").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "inventario_semillas_v4_planificador.json";
+      a.download = "planificador_jardin_completo.json";
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -1221,7 +1808,7 @@
         "ID", "Categoria", "Subgrupo", "Especie", "Bancal_Zona", "Marca_Envase_Lote",
         "Fecha_Produccion", "Fecha_Caducidad", "Gramos_Sobre", "Superficie_m2",
         "Meses_Siembra", "Tiempo_Cosecha", "Necesidades_Riego",
-        "Cohabitar_SI", "Cohabitar_NO", "Estado_Alerta", "Notas"
+        "Cohabitar_SI", "Cohabitar_NO", "Estado_Alerta", "Tiene_Foto_Sobre", "Notas"
       ];
       const csvLines = [headers.join(";")];
       state.seeds.forEach(s => {
@@ -1229,7 +1816,7 @@
           s.id, s.category, s.subgroup, s.name, s.assignedZone ?? "", s.source,
           s.packDate, s.expiryDate, s.grams ?? "", s.surface ?? "",
           s.sowingMonths, s.harvestTime, s.watering,
-          s.cohabitYes, s.cohabitNo, s.status, s.notes
+          s.cohabitYes, s.cohabitNo, s.status, s.photoData ? "SI" : "NO", s.notes
         ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`);
         csvLines.push(row.join(";"));
       });
@@ -1243,9 +1830,9 @@
     });
 
     document.getElementById("btn-reset").addEventListener("click", () => {
-      if (confirm("¿Restablecer todos los datos a la versión base V4 del Excel?")) {
+      if (confirm("¿Restablecer todos los datos a la versión base inicial?")) {
         localStorage.removeItem(STORAGE_KEY);
-        state = JSON.parse(JSON.stringify(INITIAL_DATA));
+        state = Object.assign(JSON.parse(JSON.stringify(INITIAL_DATA)), JSON.parse(JSON.stringify(DEFAULT_EXTRA)));
         renderAll();
       }
     });
@@ -1257,6 +1844,7 @@
       renderZones();
       renderDashboard();
       renderRiegoAndSubgroups();
+      renderExtraTabs();
     }
 
     renderAll();
